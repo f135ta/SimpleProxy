@@ -1,50 +1,24 @@
-﻿namespace SimpleProxy.UnitOfWork
+namespace SimpleProxy.UnitOfWork
 {
-    using System.Collections.Generic;
-    using System.Linq;
     using Microsoft.EntityFrameworkCore;
+    using System.Diagnostics.CodeAnalysis;
 
     /// <summary>
     /// Example Data Model
     /// </summary>
-    public class DatabaseContext : DbContext
+    internal sealed class DatabaseContext : DbContext
     {
+        /// <summary>
+        /// Gets or sets the users exposed by the example data model
+        /// </summary>
         public DbSet<User> Users { get; set; }
 
+
         /// <inheritdoc />
+        [RequiresUnreferencedCode("The example context uses EF Core model construction; provide a trim-compatible application context for trimmed deployment")]
+        [RequiresDynamicCode("The example context uses EF Core model construction; provide a native-compatible application context for Native AOT")]
         public DatabaseContext(DbContextOptions options) : base(options)
         {
-        }
-    }
-
-    public class User
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-    }
-
-    public class UserService
-    {
-        private readonly DatabaseContext context;
-
-        public UserService(DatabaseContext context)
-        {
-            this.context = context;
-        }
-
-        public void Add(string url)
-        {
-            var blog = new User { Name = "Robert"};
-            this.context.Users.Add(blog);
-            this.context.SaveChanges();
-        }
-
-        public IEnumerable<User> Find(string term)
-        {
-            return this.context.Users
-                .Where(b => b.Name.Contains(term))
-                .OrderBy(b => b.Id)
-                .ToList();
         }
     }
 }

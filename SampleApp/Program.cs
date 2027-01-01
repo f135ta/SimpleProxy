@@ -1,53 +1,62 @@
-namespace SampleApp {
-    using System;
-    using System.Threading.Tasks;
-
+namespace SampleApp
+{
     using Microsoft.Extensions.DependencyInjection;
     using Microsoft.Extensions.Logging;
-
     using SimpleProxy.Caching;
     using SimpleProxy.Diagnostics;
     using SimpleProxy.Extensions;
     using SimpleProxy.Logging;
-    using SimpleProxy.Strategies;
+    using System;
+    using System.Threading.Tasks;
 
-    public class Program
+    /// <summary>
+    /// Runs interface-selected logging, diagnostics, caching and parameter validation
+    /// </summary>
+    internal static class Program
     {
-        public static async Task Main(string[] args)
+        /// <summary>
+        /// Executes the generated proxy sample and verifies its observable results
+        /// </summary>
+        /// <returns>Completion after the sample and resource cleanup</returns>
+        private static async Task Main()
         {
-            // Configure the Service Provider
             var services = new ServiceCollection();
-
-            // Required
-            services.AddOptions();
-            services.AddMemoryCache();
-            services.AddLogging(p => p.AddConsole(x => x.IncludeScopes = true).SetMinimumLevel(LogLevel.Trace));
-
-            services.EnableSimpleProxy(p => p
+            services.AddLogging(builder => builder.AddSimpleConsole().SetMinimumLevel(LogLevel.Debug));
+            services.EnableSimpleProxy(configuration => configuration
                 .AddInterceptor<LogAttribute, LogInterceptor>()
                 .AddInterceptor<DiagnosticsAttribute, DiagnosticsInterceptor>()
-                .AddInterceptor<CacheAttribute, CacheInterceptor>()
-                .WithOrderingStrategy<PyramidOrderStrategy>());
+                .AddInterceptor<CacheAttribute, CacheInterceptor>());
 
-            services.AddTransientWithProxy<ITestClass, TestClass>();
+            services.AddScopedWithProxy<ITestClass, TestClass>();
 
-            // Get a Proxied Class and call a method
-            var serviceProvider = services.BuildServiceProvider();
+            await using (var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true }))
+            {
+                using (var scope = provider.CreateScope())
+                {
+                    var example = scope.ServiceProvider.GetRequiredService<ITestClass>();
+                    var first = example.GetNext();
+                    var cached = example.GetNext();
+                    var length = await example.GetLengthAsync("SimpleProxy");
+                    var valueLength = await example.GetLengthValueAsync("SimpleProxy");
 
-            var testProxy = serviceProvider.GetService<ITestClass>();
+                    if (first != 1 || cached != first || length != 11 || valueLength != length)
+                    {
+                        throw new InvalidOperationException("Generated proxy sample returned unexpected results");
+                    }
 
-            testProxy.TestMethod();
+                    try
+                    {
+                        await example.GetLengthAsync(string.Empty);
+                        throw new InvalidOperationException("Parameter validation did not reject empty text");
+                    }
+                    catch (ArgumentException)
+                    {
+                        Console.WriteLine("Empty text rejected by interface parameter contract");
+                    }
 
-            await testProxy.TestMethodAsync();
-
-            testProxy.TestMethodWithExpirationPolicy(); // set the cache
-            testProxy.TestMethodWithExpirationPolicy(); // execute just using the cache value
-            System.Threading.Thread.Sleep(25000); // time to expire the registry
-            testProxy.TestMethodWithExpirationPolicy(); // execute the method again
-
-            Console.WriteLine("====> All Test Methods Complete.  Press a key. <====");
-
-            Console.ReadLine();
+                    Console.WriteLine($"Sample passed: cached counter {cached}, Task length {length}, ValueTask length {valueLength}");
+                }
+            }
         }
     }
 }

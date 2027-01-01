@@ -1,4 +1,4 @@
-﻿namespace SimpleProxy.Logging
+namespace SimpleProxy.Logging
 {
     using Attributes;
     using Microsoft.Extensions.Logging;
@@ -11,7 +11,7 @@
         /// <summary>
         /// The Logging Level
         /// </summary>
-        internal LogLevel LoggingLevel { get; set; }
+        internal LogLevel LoggingLevel { get; }
 
         /// <summary>
         /// Initialises a new instance of the <see cref="LogAttribute"/>

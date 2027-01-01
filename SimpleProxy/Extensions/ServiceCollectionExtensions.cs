@@ -1,114 +1,120 @@
-﻿namespace SimpleProxy.Extensions
+#nullable enable
+namespace SimpleProxy.Extensions
 {
-    using System;
-    using Castle.DynamicProxy;
     using Configuration;
-    using Internal;
+    using Core.Aop;
+    using Core.Generation;
     using Microsoft.Extensions.DependencyInjection;
-    using Microsoft.Extensions.Options;
+    using Microsoft.Extensions.DependencyInjection.Extensions;
+    using System;
+    using System.Diagnostics.CodeAnalysis;
+    using System.Linq;
 
     /// <summary>
-    /// Extension Methods for the <see cref="IServiceCollection"/>
+    /// Registers generated interface proxies with scope-correct aspects and target ownership
     /// </summary>
     public static class ServiceCollectionExtensions
     {
         /// <summary>
-        /// Enables Proxy Generation for Services registered in <see cref="IServiceCollection"/>
+        /// Configures aspect selection once and registers aspect activation with the container
         /// </summary>
-        /// <param name="services">Services Collection</param>
-        /// <param name="options">Proxy Configuration Options</param>
-        /// <returns><see cref="IServiceCollection"/></returns>
+        /// <param name="services">Service registrations</param>
+        /// <param name="options">Aspect configuration callback</param>
+        /// <returns>The current services for fluent registration</returns>
+        // The returned collection supports fluent registration by external consumers
+        // ReSharper disable once UnusedMethodReturnValue.Global
         public static IServiceCollection EnableSimpleProxy(this IServiceCollection services, Action<SimpleProxyConfiguration> options)
         {
-            // Check Inputs for Null
-            if (options == null)
+            ArgumentNullException.ThrowIfNull(services);
+            ArgumentNullException.ThrowIfNull(options);
+
+            if (services.Any(descriptor => descriptor.ServiceType == typeof(SimpleProxyConfiguration)))
             {
-                throw new ArgumentNullException(nameof(options));
+                throw new InvalidOperationException("SimpleProxy is already configured for this service collection");
             }
 
-            // Store the Proxy Configuration
-            services.Configure(options);
+            var configuration = new SimpleProxyConfiguration();
+            options(configuration);
 
-            // Proxy Generator needs to be registered as a Singleton for performance reasons
-            services.AddSingleton<IProxyGenerator, ProxyGenerator>();
+            var mappings = configuration.FreezeAspects();
+            services.AddSingleton(configuration);
 
-            // Return the IServiceCollection for chaining configuration
+            foreach (var mapping in mappings)
+            {
+                services.TryAddTransient(mapping.AspectType);
+            }
+
             return services;
         }
 
         /// <summary>
-        /// Adds a Transient Service to the <see cref="ServiceCollection"/> that is wrapped in a Proxy
+        /// Registers a fresh generated proxy and owned target for each resolution
         /// </summary>
-        /// <typeparam name="TInterface">Interface Type</typeparam>
-        /// <typeparam name="TService">Implementation Type</typeparam>
-        /// <param name="services">Services Collection</param>
-        /// <returns><see cref="IServiceCollection"/></returns>
-        public static IServiceCollection AddTransientWithProxy<TInterface, TService>(this IServiceCollection services) where TService : TInterface
-        {
-            var serviceProvider = services.BuildServiceProvider();
-            var proxyConfiguration = services.GetProxyConfiguration();
-            var proxyGenerator = serviceProvider.GetService<IProxyGenerator>();
-            var proxyInstance = ActivatorUtilities.CreateInstance<TService>(serviceProvider);
-
-            // Wrap the service with a Proxy instance and add it with Transient Scope
-            services.AddTransient(typeof(TInterface),
-                p => new ProxyFactory<TInterface>(serviceProvider, proxyGenerator, proxyConfiguration)
-                .CreateProxy(ActivatorUtilities.CreateInstance<TService>(serviceProvider)));
-
-            // Return the IServiceCollection for chaining configuration
-            return services;
-        }
+        /// <typeparam name="TInterface">Closed interface contract</typeparam>
+        /// <typeparam name="TService">Created implementation type</typeparam>
+        /// <param name="services">Service registrations</param>
+        /// <returns>The current services</returns>
+        // The returned collection supports fluent registration by external consumers
+        // ReSharper disable once UnusedMethodReturnValue.Global
+        public static IServiceCollection AddTransientWithProxy<TInterface, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TService>(this IServiceCollection services) where TInterface : class where TService : TInterface => AddProxy<TInterface, TService>(services, ServiceLifetime.Transient);
 
         /// <summary>
-        /// Adds a Scoped Service to the <see cref="ServiceCollection"/> that is wrapped in a Proxy
+        /// Registers one generated proxy and owned target per service scope
         /// </summary>
-        /// <typeparam name="TInterface">Interface Type</typeparam>
-        /// <typeparam name="TService">Implementation Type</typeparam>
-        /// <param name="services">Services Collection</param>
-        /// <returns><see cref="IServiceCollection"/></returns>
-        public static IServiceCollection AddScopedWithProxy<TInterface, TService>(this IServiceCollection services) where TService : TInterface
-        {
-            var serviceProvider = services.BuildServiceProvider();
-            var proxyConfiguration = services.GetProxyConfiguration();
-            var proxyGenerator = serviceProvider.GetService<IProxyGenerator>();
-            var proxyInstance = ActivatorUtilities.CreateInstance<TService>(serviceProvider);
-
-            // Wrap the service with a Proxy instance and add it with Scoped Scope
-            services.AddScoped(typeof(TInterface), p => new ProxyFactory<TInterface>(serviceProvider, proxyGenerator, proxyConfiguration).CreateProxy(proxyInstance));
-
-            // Return the IServiceCollection for chaining configuration
-            return services;
-        }
+        /// <typeparam name="TInterface">Closed interface contract</typeparam>
+        /// <typeparam name="TService">Created implementation type</typeparam>
+        /// <param name="services">Service registrations</param>
+        /// <returns>The current services</returns>
+        // The returned collection supports fluent registration by external consumers
+        // ReSharper disable once UnusedMethodReturnValue.Global
+        public static IServiceCollection AddScopedWithProxy<TInterface, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TService>(this IServiceCollection services) where TInterface : class where TService : TInterface => AddProxy<TInterface, TService>(services, ServiceLifetime.Scoped);
 
         /// <summary>
-        /// Adds a Singleton Service to the <see cref="ServiceCollection"/> that is wrapped in a Proxy
+        /// Registers one generated proxy and owned target for the root provider
         /// </summary>
-        /// <typeparam name="TInterface">Interface Type</typeparam>
-        /// <typeparam name="TService">Implementation Type</typeparam>
-        /// <param name="services">Services Collection</param>
-        /// <returns><see cref="IServiceCollection"/></returns>
-        public static IServiceCollection AddSingletonWithProxy<TInterface, TService>(this IServiceCollection services) where TService : TInterface
-        {
-            var serviceProvider = services.BuildServiceProvider();
-            var proxyConfiguration = services.GetProxyConfiguration();
-            var proxyGenerator = serviceProvider.GetService<IProxyGenerator>();
-            var proxyInstance = ActivatorUtilities.CreateInstance<TService>(serviceProvider);
-
-            // Wrap the service with a Proxy instance and add it with Singleton Scope
-            services.AddSingleton(typeof(TInterface), p => new ProxyFactory<TInterface>(serviceProvider, proxyGenerator, proxyConfiguration).CreateProxy(proxyInstance));
-
-            // Return the IServiceCollection for chaining configuration
-            return services;
-        }
+        /// <typeparam name="TInterface">Closed interface contract</typeparam>
+        /// <typeparam name="TService">Created implementation type</typeparam>
+        /// <param name="services">Service registrations</param>
+        /// <returns>The current services</returns>
+        // The returned collection supports fluent registration by external consumers
+        // ReSharper disable once UnusedMethodReturnValue.Global
+        public static IServiceCollection AddSingletonWithProxy<TInterface, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TService>(this IServiceCollection services) where TInterface : class where TService : TInterface => AddProxy<TInterface, TService>(services, ServiceLifetime.Singleton);
 
         /// <summary>
-        /// Gets the ProxyConfiguration to pass to the Proxy Factory Method
+        /// Tracks target creation before proxy binding can fail without a second disposable target registration
         /// </summary>
-        /// <param name="services"><see cref="IServiceCollection"/></param>
-        /// <returns>Proxy Configuration</returns>
-        private static SimpleProxyConfiguration GetProxyConfiguration(this IServiceCollection services)
+        /// <typeparam name="TInterface">Closed interface contract</typeparam>
+        /// <typeparam name="TService">Created implementation type</typeparam>
+        /// <param name="services">Service registrations</param>
+        /// <param name="lifetime">Lifetime shared by target ownership and proxy</param>
+        /// <returns>The current services</returns>
+        private static IServiceCollection AddProxy<TInterface, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TService>(IServiceCollection services, ServiceLifetime lifetime) where TInterface : class where TService : TInterface
         {
-            return services.BuildServiceProvider().GetRequiredService<IOptions<SimpleProxyConfiguration>>().Value;
+            ArgumentNullException.ThrowIfNull(services);
+
+            if (!typeof(TInterface).IsInterface)
+            {
+                throw new ArgumentException("Proxy registrations require an interface contract", nameof(TInterface));
+            }
+
+            if (!typeof(IDisposable).IsAssignableFrom(typeof(TService)) && !typeof(IAsyncDisposable).IsAssignableFrom(typeof(TService)))
+            {
+                services.Add(ServiceDescriptor.Describe(typeof(TInterface), static provider => GeneratedProxyRegistry<TInterface>.Create(ActivatorUtilities.CreateInstance<TService>(provider), provider, provider.GetRequiredService<SimpleProxyConfiguration>(), null, false), lifetime));
+                return services;
+            }
+
+            var key = new object();
+
+            services.Add(ServiceDescriptor.DescribeKeyed(typeof(TargetOwnership<TInterface>), key, static (provider, _) => new TargetOwnership<TInterface>(ActivatorUtilities.CreateInstance<TService>(provider)), lifetime));
+
+            services.Add(ServiceDescriptor.Describe(typeof(TInterface), provider =>
+            {
+                var configuration = provider.GetRequiredService<SimpleProxyConfiguration>();
+                var ownership = provider.GetRequiredKeyedService<TargetOwnership<TInterface>>(key);
+                return GeneratedProxyRegistry<TInterface>.Create(ownership.Target, provider, configuration, ownership);
+            }, lifetime));
+
+            return services;
         }
     }
 }

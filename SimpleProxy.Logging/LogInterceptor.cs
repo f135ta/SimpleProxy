@@ -1,58 +1,63 @@
-﻿namespace SimpleProxy.Logging
+#nullable enable
+namespace SimpleProxy.Logging
 {
-    using Interfaces;
+    using System;
+    using System.Collections.Concurrent;
+    using Core.Aop;
+    using Extensions;
     using Microsoft.Extensions.Logging;
-    using SimpleProxy;
 
     /// <summary>
-    /// Interceptor for Logging
+    /// Logs typed operation boundaries without storing mutable invocation state
     /// </summary>
-    public class LogInterceptor : IMethodInterceptor
+    public sealed class LogInterceptor : MethodAspect
     {
-        /// <summary>
-        /// The Logger
-        /// </summary>
-        private readonly ILoggerFactory loggerFactory;
+        private readonly ILoggerFactory Factory;
+        private readonly ConcurrentDictionary<Type, ILogger> Loggers = new ConcurrentDictionary<Type, ILogger>();
 
         /// <summary>
-        /// The Logging Attribute
+        /// Initializes reusable operation logging
         /// </summary>
-        private LogAttribute loggingAttribute;
-
-        /// <summary>
-        /// The Logger
-        /// </summary>
-        private ILogger logger;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="LogInterceptor"/> class. 
-        /// </summary>
-        /// <param name="loggerFactory">Logger Factory</param>
+        /// <param name="loggerFactory">Container-owned logger factory</param>
         public LogInterceptor(ILoggerFactory loggerFactory)
         {
-            this.loggerFactory = loggerFactory;
+            this.Factory = loggerFactory;
         }
 
-        /// <inheritdoc />
-        public void BeforeInvoke(InvocationContext invocationContext)
+        /// <inheritdoc/>
+        public override void Before<TArguments, TResult>(ref InvocationContext<TArguments, TResult> invocation)
         {
-            // Create a logger based on the class type that owns the executing method
-            this.logger = this.loggerFactory.CreateLogger(invocationContext.GetOwningType());
-
-            // Get the Logging Attribute
-            this.loggingAttribute = invocationContext.GetAttributeFromMethod<LogAttribute>();
-
-            // Get the Logging Level
-            var loggingLevel = this.loggingAttribute.LoggingLevel;
-
-            // Log the method being executed
-            this.logger.Log(loggingLevel, $"{invocationContext.GetOwningType()}: Method executing: {invocationContext.GetExecutingMethodName()}");
+            var attribute = (LogAttribute)invocation.GetOwningAttribute()!;
+            this.GetLogger(invocation.Site.TargetType).OperationStarting(attribute.LoggingLevel, invocation.Site.TargetType.Name, invocation.Site.Name);
         }
 
-        /// <inheritdoc />
-        public void AfterInvoke(InvocationContext invocationContext, object methodResult)
+        /// <inheritdoc/>
+        public override void After<TArguments, TResult>(ref InvocationContext<TArguments, TResult> invocation)
         {
-            this.logger.Log(this.loggingAttribute.LoggingLevel, $"{invocationContext.GetOwningType()}: Method executed: {invocationContext.GetExecutingMethodName()}");
+            var attribute = (LogAttribute)invocation.GetOwningAttribute()!;
+            this.GetLogger(invocation.Site.TargetType).OperationCompleted(attribute.LoggingLevel, invocation.Site.TargetType.Name, invocation.Site.Name);
         }
+
+        /// <inheritdoc/>
+        public override void OnException<TArguments, TResult>(ref InvocationContext<TArguments, TResult> invocation)
+        {
+            var logger = this.GetLogger(invocation.Site.TargetType);
+
+            if (invocation.Exception is OperationCanceledException)
+            {
+                logger.OperationCanceled(invocation.Site.TargetType.Name, invocation.Site.Name);
+            }
+            else
+            {
+                logger.OperationFailed(invocation.Exception!, invocation.Site.TargetType.Name, invocation.Site.Name);
+            }
+        }
+
+        /// <summary>
+        /// Reuses a category logger without capturing per-invocation delegates
+        /// </summary>
+        /// <param name="targetType">Concrete target category</param>
+        /// <returns>Cached logger for the target type</returns>
+        private ILogger GetLogger(Type targetType) => this.Loggers.GetOrAdd(targetType, static (type, factory) => factory.CreateLogger(type.FullName ?? type.Name), this.Factory);
     }
 }

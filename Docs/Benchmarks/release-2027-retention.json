@@ -1,0 +1,6 @@
+{"Shape":"Small","Aspects":1,"Count":10000,"Allocated":1218928,"Held":1214256,"Released":14256,"Alive":0}
+{"Shape":"Small","Aspects":3,"Count":10000,"Allocated":2080960,"Held":2080000,"Released":0,"Alive":0}
+{"Shape":"Medium","Aspects":1,"Count":10000,"Allocated":1200960,"Held":1200000,"Released":0,"Alive":0}
+{"Shape":"Medium","Aspects":3,"Count":10000,"Allocated":2080960,"Held":2080000,"Released":0,"Alive":0}
+{"Shape":"Large","Aspects":1,"Count":10000,"Allocated":1200960,"Held":1200000,"Released":0,"Alive":0}
+{"Shape":"Large","Aspects":3,"Count":10000,"Allocated":2080960,"Held":2080000,"Released":0,"Alive":0}

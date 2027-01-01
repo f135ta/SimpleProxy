@@ -1,0 +1,25 @@
+<Project>
+  <PropertyGroup>
+    <ProxyVariant Condition="'$(BaselineProject)' == ''">refreshed</ProxyVariant>
+    <ProxyVariant Condition="'$(BaselineProject)' != ''">baseline</ProxyVariant>
+    <BaseOutputPath>bin/$(ProxyVariant)/</BaseOutputPath>
+    <BaseIntermediateOutputPath>obj/$(ProxyVariant)/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>SimpleProxy.MemoryProbe</RootNamespace>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <DefineConstants Condition="'$(BaselineProject)' != ''">$(DefineConstants);BASELINE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BaselineProject)' == ''">
+    <ProjectReference Include="../../SimpleProxy/SimpleProxy.csproj" />
+    <ProjectReference Include="../../SimpleProxy.Generators/SimpleProxy.Generators.csproj" GlobalPropertiesToRemove="PublishAot;PublishTrimmed;RuntimeIdentifier;SelfContained" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(BaselineProject)' != ''">
+    <ProjectReference Include="$(BaselineProject)" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>
