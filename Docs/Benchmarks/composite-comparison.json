@@ -1,0 +1,974 @@
+[
+  {
+    "Method": "DirectSync",
+    "Parameters": "Shape=Small&Aspects=1",
+    "BeforeMeanNs": 4.279031666616599,
+    "AfterMeanNs": 3.706022013317455,
+    "ChangePercent": -13.391105697336869,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 4.279031666616599,
+      "StandardError": 0.11134831134038718,
+      "Level": 12,
+      "Margin": 0.4940501566434906,
+      "Lower": 3.7849815099731083,
+      "Upper": 4.77308182326009
+    },
+    "AfterInterval": {
+      "N": 11,
+      "Mean": 3.706022013317455,
+      "StandardError": 0.013458770844978747,
+      "Level": 12,
+      "Margin": 0.06173395331615179,
+      "Lower": 3.6442880600013035,
+      "Upper": 3.7677559666336067
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "ProxiedSync",
+    "Parameters": "Shape=Small&Aspects=1",
+    "BeforeMeanNs": 27.148663500944775,
+    "AfterMeanNs": 26.868201792240143,
+    "ChangePercent": -1.0330589890543695,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 27.148663500944775,
+      "StandardError": 0.0562216426448783,
+      "Level": 12,
+      "Margin": 0.2494542667157784,
+      "Lower": 26.899209234228998,
+      "Upper": 27.39811776766055
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 26.868201792240143,
+      "StandardError": 0.07127915398024585,
+      "Level": 12,
+      "Margin": 0.3162641333796585,
+      "Lower": 26.551937658860485,
+      "Upper": 27.1844659256198
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "CompletedTask",
+    "Parameters": "Shape=Small&Aspects=1",
+    "BeforeMeanNs": 39.86113518476486,
+    "AfterMeanNs": 31.041386226813,
+    "ChangePercent": -22.126186113542545,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 39.86113518476486,
+      "StandardError": 1.355991550448541,
+      "Level": 12,
+      "Margin": 6.016506490685877,
+      "Lower": 33.844628694078985,
+      "Upper": 45.87764167545074
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 31.041386226813,
+      "StandardError": 0.05353814372783754,
+      "Level": 12,
+      "Margin": 0.2375476374696126,
+      "Lower": 30.803838589343385,
+      "Upper": 31.278933864282614
+    },
+    "BeforeAllocatedBytes": 72,
+    "AfterAllocatedBytes": 72
+  },
+  {
+    "Method": "CompletedValueTask",
+    "Parameters": "Shape=Small&Aspects=1",
+    "BeforeMeanNs": 33.966160813967385,
+    "AfterMeanNs": 28.754064440727234,
+    "ChangePercent": -15.344967604042136,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 33.966160813967385,
+      "StandardError": 1.2403839650256419,
+      "Level": 12,
+      "Margin": 5.503558022947036,
+      "Lower": 28.46260279102035,
+      "Upper": 39.469718836914424
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 28.754064440727234,
+      "StandardError": 0.0729038038562007,
+      "Level": 12,
+      "Margin": 0.3234726713093683,
+      "Lower": 28.430591769417866,
+      "Upper": 29.0775371120366
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "MixedOperations",
+    "Parameters": "Shape=Small&Aspects=1",
+    "BeforeMeanNs": 124.28710460662842,
+    "AfterMeanNs": 125.47384103139241,
+    "ChangePercent": 0.9548347179862526,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 124.28710460662842,
+      "StandardError": 0.3743393915020994,
+      "Level": 12,
+      "Margin": 1.717055055440597,
+      "Lower": 122.57004955118782,
+      "Upper": 126.00415966206901
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 125.47384103139241,
+      "StandardError": 0.36951588233241683,
+      "Level": 12,
+      "Margin": 1.639534334656515,
+      "Lower": 123.8343066967359,
+      "Upper": 127.11337536604893
+    },
+    "BeforeAllocatedBytes": 72,
+    "AfterAllocatedBytes": 72
+  },
+  {
+    "Method": "CreateWarm",
+    "Parameters": "Shape=Small&Aspects=1",
+    "BeforeMeanNs": 182.28199680646262,
+    "AfterMeanNs": 97.73804057728161,
+    "ChangePercent": -46.38085916896407,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 182.28199680646262,
+      "StandardError": 0.22423297966118777,
+      "Level": 12,
+      "Margin": 0.9949170974635568,
+      "Lower": 181.28707970899904,
+      "Upper": 183.2769139039262
+    },
+    "AfterInterval": {
+      "N": 11,
+      "Mean": 97.73804057728161,
+      "StandardError": 0.3111698067737508,
+      "Level": 12,
+      "Margin": 1.4273028752795471,
+      "Lower": 96.31073770200206,
+      "Upper": 99.16534345256116
+    },
+    "BeforeAllocatedBytes": 144,
+    "AfterAllocatedBytes": 120
+  },
+  {
+    "Method": "DirectSync",
+    "Parameters": "Shape=Small&Aspects=3",
+    "BeforeMeanNs": 3.70209278030829,
+    "AfterMeanNs": 3.6833694035356697,
+    "ChangePercent": -0.5057511489774513,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 3.70209278030829,
+      "StandardError": 0.006092376112566178,
+      "Level": 12,
+      "Margin": 0.02794508256732212,
+      "Lower": 3.6741476977409677,
+      "Upper": 3.730037862875612
+    },
+    "AfterInterval": {
+      "N": 11,
+      "Mean": 3.6833694035356697,
+      "StandardError": 0.008333509031775441,
+      "Level": 12,
+      "Margin": 0.038224921387920906,
+      "Lower": 3.6451444821477486,
+      "Upper": 3.7215943249235908
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "ProxiedSync",
+    "Parameters": "Shape=Small&Aspects=3",
+    "BeforeMeanNs": 57.51792523596022,
+    "AfterMeanNs": 55.02123643051494,
+    "ChangePercent": -4.340714299416959,
+    "BeforeInterval": {
+      "N": 9,
+      "Mean": 57.51792523596022,
+      "StandardError": 0.06670974498757057,
+      "Level": 12,
+      "Margin": 0.33630419968180947,
+      "Lower": 57.18162103627841,
+      "Upper": 57.85422943564203
+    },
+    "AfterInterval": {
+      "N": 11,
+      "Mean": 55.02123643051494,
+      "StandardError": 0.09668192453513694,
+      "Level": 12,
+      "Margin": 0.4434697257658286,
+      "Lower": 54.57776670474911,
+      "Upper": 55.46470615628077
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "CompletedTask",
+    "Parameters": "Shape=Small&Aspects=3",
+    "BeforeMeanNs": 67.42485761642456,
+    "AfterMeanNs": 65.44321278731029,
+    "ChangePercent": -2.939041918913221,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 67.42485761642456,
+      "StandardError": 0.149512037115542,
+      "Level": 12,
+      "Margin": 0.6857958446433597,
+      "Lower": 66.7390617717812,
+      "Upper": 68.11065346106793
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 65.44321278731029,
+      "StandardError": 0.16808526091725018,
+      "Level": 12,
+      "Margin": 0.7457908295687736,
+      "Lower": 64.69742195774151,
+      "Upper": 66.18900361687906
+    },
+    "BeforeAllocatedBytes": 144,
+    "AfterAllocatedBytes": 144
+  },
+  {
+    "Method": "CompletedValueTask",
+    "Parameters": "Shape=Small&Aspects=3",
+    "BeforeMeanNs": 65.39581616719563,
+    "AfterMeanNs": 59.53580538431803,
+    "ChangePercent": -8.960834387165495,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 65.39581616719563,
+      "StandardError": 0.26139764414478495,
+      "Level": 12,
+      "Margin": 1.1598159458492723,
+      "Lower": 64.23600022134636,
+      "Upper": 66.55563211304491
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 59.53580538431803,
+      "StandardError": 0.09965654914256249,
+      "Level": 12,
+      "Margin": 0.44217404935690796,
+      "Lower": 59.093631334961124,
+      "Upper": 59.97797943367494
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "MixedOperations",
+    "Parameters": "Shape=Small&Aspects=3",
+    "BeforeMeanNs": 266.26824032176626,
+    "AfterMeanNs": 253.5655379295349,
+    "ChangePercent": -4.770641206356807,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 266.26824032176626,
+      "StandardError": 0.5570341774031682,
+      "Level": 12,
+      "Margin": 2.555056646657877,
+      "Lower": 263.7131836751084,
+      "Upper": 268.82329696842413
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 253.5655379295349,
+      "StandardError": 0.7430461134591818,
+      "Level": 12,
+      "Margin": 3.296880251965653,
+      "Lower": 250.26865767756925,
+      "Upper": 256.8624181815006
+    },
+    "BeforeAllocatedBytes": 144,
+    "AfterAllocatedBytes": 144
+  },
+  {
+    "Method": "CreateWarm",
+    "Parameters": "Shape=Small&Aspects=3",
+    "BeforeMeanNs": 322.72435426712036,
+    "AfterMeanNs": 163.55702877044678,
+    "ChangePercent": -49.3198989763661,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 322.72435426712036,
+      "StandardError": 7.46220241505209,
+      "Level": 12,
+      "Margin": 33.10963792519334,
+      "Lower": 289.614716341927,
+      "Upper": 355.8339921923137
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 163.55702877044678,
+      "StandardError": 0.45431912710560535,
+      "Level": 12,
+      "Margin": 2.015804579438158,
+      "Lower": 161.5412241910086,
+      "Upper": 165.57283334988495
+    },
+    "BeforeAllocatedBytes": 312,
+    "AfterAllocatedBytes": 208
+  },
+  {
+    "Method": "DirectSync",
+    "Parameters": "Shape=Medium&Aspects=1",
+    "BeforeMeanNs": 4.242019355297089,
+    "AfterMeanNs": 3.672221438451247,
+    "ChangePercent": -13.432232838219482,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 4.242019355297089,
+      "StandardError": 0.08519082140385674,
+      "Level": 12,
+      "Margin": 0.3779899142834787,
+      "Lower": 3.86402944101361,
+      "Upper": 4.620009269580567
+    },
+    "AfterInterval": {
+      "N": 11,
+      "Mean": 3.672221438451247,
+      "StandardError": 0.005825296525941207,
+      "Level": 12,
+      "Margin": 0.026720016852011686,
+      "Lower": 3.645501421599235,
+      "Upper": 3.6989414553032587
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "ProxiedSync",
+    "Parameters": "Shape=Medium&Aspects=1",
+    "BeforeMeanNs": 40.00231822331747,
+    "AfterMeanNs": 28.13773046840321,
+    "ChangePercent": -29.659750439159183,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 40.00231822331747,
+      "StandardError": 1.5805393539791226,
+      "Level": 12,
+      "Margin": 7.0128204551527755,
+      "Lower": 32.98949776816469,
+      "Upper": 47.015138678470244
+    },
+    "AfterInterval": {
+      "N": 11,
+      "Mean": 28.13773046840321,
+      "StandardError": 0.028896372868863818,
+      "Level": 12,
+      "Margin": 0.13254459521153777,
+      "Lower": 28.00518587319167,
+      "Upper": 28.270275063614747
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "CompletedTask",
+    "Parameters": "Shape=Medium&Aspects=1",
+    "BeforeMeanNs": 37.91258682807287,
+    "AfterMeanNs": 31.376999616622925,
+    "ChangePercent": -17.23856839705431,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 37.91258682807287,
+      "StandardError": 1.1625477172785699,
+      "Level": 12,
+      "Margin": 5.158200200012236,
+      "Lower": 32.75438662806063,
+      "Upper": 43.07078702808511
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 31.376999616622925,
+      "StandardError": 0.19642279938567841,
+      "Level": 12,
+      "Margin": 0.8715239022187933,
+      "Lower": 30.50547571440413,
+      "Upper": 32.248523518841715
+    },
+    "BeforeAllocatedBytes": 72,
+    "AfterAllocatedBytes": 72
+  },
+  {
+    "Method": "CompletedValueTask",
+    "Parameters": "Shape=Medium&Aspects=1",
+    "BeforeMeanNs": 29.849496754733,
+    "AfterMeanNs": 30.642545223236084,
+    "ChangePercent": 2.6568235807102436,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 29.849496754733,
+      "StandardError": 0.05863960105058103,
+      "Level": 12,
+      "Margin": 0.26897362585565676,
+      "Lower": 29.580523128877342,
+      "Upper": 30.118470380588658
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 30.642545223236084,
+      "StandardError": 0.10779283171774602,
+      "Level": 12,
+      "Margin": 0.47827456702418514,
+      "Lower": 30.164270656211897,
+      "Upper": 31.12081979026027
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "MixedOperations",
+    "Parameters": "Shape=Medium&Aspects=1",
+    "BeforeMeanNs": 390.3329155661843,
+    "AfterMeanNs": 408.4420522054036,
+    "ChangePercent": 4.639408032743475,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 390.3329155661843,
+      "StandardError": 0.6354463877451194,
+      "Level": 12,
+      "Margin": 2.9147251326156627,
+      "Lower": 387.4181904335686,
+      "Upper": 393.24764069879996
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 408.4420522054036,
+      "StandardError": 1.3877880082139775,
+      "Level": 12,
+      "Margin": 6.157586716785581,
+      "Lower": 402.284465488618,
+      "Upper": 414.59963892218923
+    },
+    "BeforeAllocatedBytes": 72,
+    "AfterAllocatedBytes": 72
+  },
+  {
+    "Method": "CreateWarm",
+    "Parameters": "Shape=Medium&Aspects=1",
+    "BeforeMeanNs": 412.5922918319702,
+    "AfterMeanNs": 114.56344028313954,
+    "ChangePercent": -72.23325724907242,
+    "BeforeInterval": {
+      "N": 10,
+      "Mean": 412.5922918319702,
+      "StandardError": 0.6112597452493835,
+      "Level": 12,
+      "Margin": 2.92237940853279,
+      "Lower": 409.66991242343744,
+      "Upper": 415.514671240503
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 114.56344028313954,
+      "StandardError": 0.36632395581738997,
+      "Level": 12,
+      "Margin": 1.6253718226636498,
+      "Lower": 112.93806846047589,
+      "Upper": 116.1888121058032
+    },
+    "BeforeAllocatedBytes": 208,
+    "AfterAllocatedBytes": 120
+  },
+  {
+    "Method": "DirectSync",
+    "Parameters": "Shape=Medium&Aspects=3",
+    "BeforeMeanNs": 3.7398949886361756,
+    "AfterMeanNs": 3.7367463732759156,
+    "ChangePercent": -0.08418994035467309,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 3.7398949886361756,
+      "StandardError": 0.011810696328712612,
+      "Level": 12,
+      "Margin": 0.05240381556781385,
+      "Lower": 3.687491173068362,
+      "Upper": 3.7922988042039893
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 3.7367463732759156,
+      "StandardError": 0.016989216738339953,
+      "Level": 12,
+      "Margin": 0.07538080362232354,
+      "Lower": 3.6613655696535923,
+      "Upper": 3.812127176898239
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "ProxiedSync",
+    "Parameters": "Shape=Medium&Aspects=3",
+    "BeforeMeanNs": 54.84184135090221,
+    "AfterMeanNs": 56.794590751330055,
+    "ChangePercent": 3.5606926250584925,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 54.84184135090221,
+      "StandardError": 0.07390643806462453,
+      "Level": 12,
+      "Margin": 0.3390009867763522,
+      "Lower": 54.50284036412585,
+      "Upper": 55.18084233767856
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 56.794590751330055,
+      "StandardError": 0.14979448816108068,
+      "Level": 12,
+      "Margin": 0.6646350487892013,
+      "Lower": 56.129955702540855,
+      "Upper": 57.459225800119256
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "CompletedTask",
+    "Parameters": "Shape=Medium&Aspects=3",
+    "BeforeMeanNs": 72.86035219828288,
+    "AfterMeanNs": 67.37010578314464,
+    "ChangePercent": -7.535300406175683,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 72.86035219828288,
+      "StandardError": 0.3300162494091596,
+      "Level": 12,
+      "Margin": 1.4642752795511378,
+      "Lower": 71.39607691873175,
+      "Upper": 74.32462747783401
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 67.37010578314464,
+      "StandardError": 0.2949000036670889,
+      "Level": 12,
+      "Margin": 1.3084652227953997,
+      "Lower": 66.06164056034923,
+      "Upper": 68.67857100594004
+    },
+    "BeforeAllocatedBytes": 144,
+    "AfterAllocatedBytes": 144
+  },
+  {
+    "Method": "CompletedValueTask",
+    "Parameters": "Shape=Medium&Aspects=3",
+    "BeforeMeanNs": 62.160153822465375,
+    "AfterMeanNs": 59.42120552062988,
+    "ChangePercent": -4.4062765829990695,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 62.160153822465375,
+      "StandardError": 0.08006087815237789,
+      "Level": 12,
+      "Margin": 0.3672307502102224,
+      "Lower": 61.79292307225515,
+      "Upper": 62.5273845726756
+    },
+    "AfterInterval": {
+      "N": 11,
+      "Mean": 59.42120552062988,
+      "StandardError": 0.04982669457684785,
+      "Level": 12,
+      "Margin": 0.2285497592859964,
+      "Lower": 59.192655761343886,
+      "Upper": 59.64975527991588
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "MixedOperations",
+    "Parameters": "Shape=Medium&Aspects=3",
+    "BeforeMeanNs": 892.693094773726,
+    "AfterMeanNs": 903.4366766611735,
+    "ChangePercent": 1.203502295508474,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 892.693094773726,
+      "StandardError": 1.5554753167380888,
+      "Level": 12,
+      "Margin": 7.134800175586705,
+      "Lower": 885.5582945981392,
+      "Upper": 899.8278949493127
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 903.4366766611735,
+      "StandardError": 2.9663277696612527,
+      "Level": 12,
+      "Margin": 13.161535021191836,
+      "Lower": 890.2751416399816,
+      "Upper": 916.5982116823653
+    },
+    "BeforeAllocatedBytes": 144,
+    "AfterAllocatedBytes": 144
+  },
+  {
+    "Method": "CreateWarm",
+    "Parameters": "Shape=Medium&Aspects=3",
+    "BeforeMeanNs": 567.6508166573265,
+    "AfterMeanNs": 247.5544532140096,
+    "ChangePercent": -56.38965963763412,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 567.6508166573265,
+      "StandardError": 0.4736977276574117,
+      "Level": 12,
+      "Margin": 2.172801197226716,
+      "Lower": 565.4780154600998,
+      "Upper": 569.8236178545532
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 247.5544532140096,
+      "StandardError": 0.9223234991515676,
+      "Level": 12,
+      "Margin": 4.092330307900473,
+      "Lower": 243.46212290610913,
+      "Upper": 251.6467835219101
+    },
+    "BeforeAllocatedBytes": 376,
+    "AfterAllocatedBytes": 208
+  },
+  {
+    "Method": "DirectSync",
+    "Parameters": "Shape=Large&Aspects=1",
+    "BeforeMeanNs": 3.7064393135634335,
+    "AfterMeanNs": 3.674251213669777,
+    "ChangePercent": -0.8684372566378329,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 3.7064393135634335,
+      "StandardError": 0.006479836701723126,
+      "Level": 12,
+      "Margin": 0.029722323163686656,
+      "Lower": 3.676716990399747,
+      "Upper": 3.73616163672712
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 3.674251213669777,
+      "StandardError": 0.007734433937833018,
+      "Level": 12,
+      "Margin": 0.034317523566692335,
+      "Lower": 3.6399336901030845,
+      "Upper": 3.7085687372364693
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "ProxiedSync",
+    "Parameters": "Shape=Large&Aspects=1",
+    "BeforeMeanNs": 27.189515937458385,
+    "AfterMeanNs": 28.21035303852775,
+    "ChangePercent": 3.7545247345245336,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 27.189515937458385,
+      "StandardError": 0.03623336897135599,
+      "Level": 12,
+      "Margin": 0.16619861756537144,
+      "Lower": 27.023317319893014,
+      "Upper": 27.355714555023756
+    },
+    "AfterInterval": {
+      "N": 11,
+      "Mean": 28.21035303852775,
+      "StandardError": 0.0568243402060714,
+      "Level": 12,
+      "Margin": 0.26064721703850946,
+      "Lower": 27.94970582148924,
+      "Upper": 28.47100025556626
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "CompletedTask",
+    "Parameters": "Shape=Large&Aspects=1",
+    "BeforeMeanNs": 30.4193762215701,
+    "AfterMeanNs": 32.97369827826818,
+    "ChangePercent": 8.397023127932624,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 30.4193762215701,
+      "StandardError": 0.08736050674545806,
+      "Level": 12,
+      "Margin": 0.4007133717646701,
+      "Lower": 30.01866284980543,
+      "Upper": 30.82008959333477
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 32.97369827826818,
+      "StandardError": 0.07387195838865973,
+      "Level": 12,
+      "Margin": 0.3277683529650541,
+      "Lower": 32.64592992530313,
+      "Upper": 33.30146663123323
+    },
+    "BeforeAllocatedBytes": 72,
+    "AfterAllocatedBytes": 72
+  },
+  {
+    "Method": "CompletedValueTask",
+    "Parameters": "Shape=Large&Aspects=1",
+    "BeforeMeanNs": 31.926243503888447,
+    "AfterMeanNs": 31.96203609307607,
+    "ChangePercent": 0.11211024304584871,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 31.926243503888447,
+      "StandardError": 0.07195414943459033,
+      "Level": 12,
+      "Margin": 0.31925907426325295,
+      "Lower": 31.606984429625193,
+      "Upper": 32.2455025781517
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 31.96203609307607,
+      "StandardError": 0.09344407920137278,
+      "Level": 12,
+      "Margin": 0.41460944859520343,
+      "Lower": 31.547426644480865,
+      "Upper": 32.37664554167127
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "MixedOperations",
+    "Parameters": "Shape=Large&Aspects=1",
+    "BeforeMeanNs": 1284.6289374611595,
+    "AfterMeanNs": 1289.5933628082275,
+    "ChangePercent": 0.38644819545163855,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 1284.6289374611595,
+      "StandardError": 1.799861474498119,
+      "Level": 12,
+      "Margin": 8.255773541434605,
+      "Lower": 1276.373163919725,
+      "Upper": 1292.884711002594
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 1289.5933628082275,
+      "StandardError": 5.281542764048648,
+      "Level": 12,
+      "Margin": 23.434096112341237,
+      "Lower": 1266.1592666958863,
+      "Upper": 1313.0274589205687
+    },
+    "BeforeAllocatedBytes": 72,
+    "AfterAllocatedBytes": 72
+  },
+  {
+    "Method": "CreateWarm",
+    "Parameters": "Shape=Large&Aspects=1",
+    "BeforeMeanNs": 1013.7076568603516,
+    "AfterMeanNs": 156.33601275357333,
+    "ChangePercent": -84.57780093742448,
+    "BeforeInterval": {
+      "N": 10,
+      "Mean": 1013.7076568603516,
+      "StandardError": 1.6905253862463907,
+      "Level": 12,
+      "Margin": 8.082254093720522,
+      "Lower": 1005.625402766631,
+      "Upper": 1021.7899109540721
+    },
+    "AfterInterval": {
+      "N": 11,
+      "Mean": 156.33601275357333,
+      "StandardError": 0.20540652824732697,
+      "Level": 12,
+      "Margin": 0.9421779426747734,
+      "Lower": 155.39383481089857,
+      "Upper": 157.2781906962481
+    },
+    "BeforeAllocatedBytes": 368,
+    "AfterAllocatedBytes": 120
+  },
+  {
+    "Method": "DirectSync",
+    "Parameters": "Shape=Large&Aspects=3",
+    "BeforeMeanNs": 3.7253281474113464,
+    "AfterMeanNs": 3.715918151040872,
+    "ChangePercent": -0.25259510030044563,
+    "BeforeInterval": {
+      "N": 10,
+      "Mean": 3.7253281474113464,
+      "StandardError": 0.01090025223199935,
+      "Level": 12,
+      "Margin": 0.05211315307146935,
+      "Lower": 3.6732149943398773,
+      "Upper": 3.7774413004828156
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 3.715918151040872,
+      "StandardError": 0.01879749937683421,
+      "Level": 12,
+      "Margin": 0.08340411632504391,
+      "Lower": 3.632514034715828,
+      "Upper": 3.799322267365916
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "ProxiedSync",
+    "Parameters": "Shape=Large&Aspects=3",
+    "BeforeMeanNs": 58.338164199482314,
+    "AfterMeanNs": 55.651782949765526,
+    "ChangePercent": -4.60484365008631,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 58.338164199482314,
+      "StandardError": 0.07903215010689439,
+      "Level": 12,
+      "Margin": 0.36251208385752287,
+      "Lower": 57.97565211562479,
+      "Upper": 58.70067628333984
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 55.651782949765526,
+      "StandardError": 0.08173443449844371,
+      "Level": 12,
+      "Margin": 0.36265399700297624,
+      "Lower": 55.289128952762546,
+      "Upper": 56.014436946768505
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "CompletedTask",
+    "Parameters": "Shape=Large&Aspects=3",
+    "BeforeMeanNs": 66.80062033913352,
+    "AfterMeanNs": 72.68636723359425,
+    "ChangePercent": 8.810916522301682,
+    "BeforeInterval": {
+      "N": 11,
+      "Mean": 66.80062033913352,
+      "StandardError": 0.1843637041805167,
+      "Level": 12,
+      "Margin": 0.8456567422216787,
+      "Lower": 65.95496359691184,
+      "Upper": 67.6462770813552
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 72.68636723359425,
+      "StandardError": 0.21592799502348692,
+      "Level": 12,
+      "Margin": 0.9580680522307562,
+      "Lower": 71.7282991813635,
+      "Upper": 73.64443528582501
+    },
+    "BeforeAllocatedBytes": 144,
+    "AfterAllocatedBytes": 144
+  },
+  {
+    "Method": "CompletedValueTask",
+    "Parameters": "Shape=Large&Aspects=3",
+    "BeforeMeanNs": 62.07076013088226,
+    "AfterMeanNs": 60.6519569050182,
+    "ChangePercent": -2.2857835523076853,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 62.07076013088226,
+      "StandardError": 0.07165544965007051,
+      "Level": 12,
+      "Margin": 0.3179337494913283,
+      "Lower": 61.75282638139093,
+      "Upper": 62.388693880373594
+    },
+    "AfterInterval": {
+      "N": 11,
+      "Mean": 60.6519569050182,
+      "StandardError": 0.14001271867339782,
+      "Level": 12,
+      "Margin": 0.6422234792321917,
+      "Lower": 60.00973342578601,
+      "Upper": 61.294180384250396
+    },
+    "BeforeAllocatedBytes": 0,
+    "AfterAllocatedBytes": 0
+  },
+  {
+    "Method": "MixedOperations",
+    "Parameters": "Shape=Large&Aspects=3",
+    "BeforeMeanNs": 2519.5116424560547,
+    "AfterMeanNs": 2484.8725954691567,
+    "ChangePercent": -1.3748317889546002,
+    "BeforeInterval": {
+      "N": 10,
+      "Mean": 2519.5116424560547,
+      "StandardError": 3.816947492967411,
+      "Level": 12,
+      "Margin": 18.248492303951647,
+      "Lower": 2501.263150152103,
+      "Upper": 2537.760134760006
+    },
+    "AfterInterval": {
+      "N": 12,
+      "Mean": 2484.8725954691567,
+      "StandardError": 4.450046540921587,
+      "Level": 12,
+      "Margin": 19.74476455141083,
+      "Lower": 2465.127830917746,
+      "Upper": 2504.6173600205675
+    },
+    "BeforeAllocatedBytes": 144,
+    "AfterAllocatedBytes": 144
+  },
+  {
+    "Method": "CreateWarm",
+    "Parameters": "Shape=Large&Aspects=3",
+    "BeforeMeanNs": 1386.995045344035,
+    "AfterMeanNs": 469.3931232799183,
+    "ChangePercent": -66.15754866207986,
+    "BeforeInterval": {
+      "N": 12,
+      "Mean": 1386.995045344035,
+      "StandardError": 2.93700042082039,
+      "Level": 12,
+      "Margin": 13.031410180371632,
+      "Lower": 1373.9636351636632,
+      "Upper": 1400.0264555244066
+    },
+    "AfterInterval": {
+      "N": 11,
+      "Mean": 469.3931232799183,
+      "StandardError": 2.00689849470749,
+      "Level": 12,
+      "Margin": 9.205430377674519,
+      "Lower": 460.1876929022438,
+      "Upper": 478.59855365759284
+    },
+    "BeforeAllocatedBytes": 536,
+    "AfterAllocatedBytes": 208
+  }
+]

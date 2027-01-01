@@ -1,0 +1,34 @@
+name: Build and package verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Build solution
+        run: dotnet build SimpleProxy.sln --configuration Release --warnaserror
+      - name: Test generated runtime and compiler
+        run: dotnet test "Unit Tests/SimpleProxy.Tests/SimpleProxy.Tests.csproj" --configuration Release --no-build --logger "trx;LogFileName=tests.trx"
+      - name: Run sample
+        run: dotnet run --project SampleApp --configuration Release --no-build
+      - name: Verify packages and standalone consumer
+        shell: pwsh
+        run: ./eng/Verify-Package.ps1
+      - name: Verify trimmed and native package deployment
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./eng/Verify-Native.ps1 -RuntimeIdentifier win-x64 -PackageVersion 2027.0.0-verification

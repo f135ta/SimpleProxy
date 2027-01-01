@@ -1,43 +1,43 @@
-﻿using Arch.EntityFrameworkCore.UnitOfWork;
-
-
 namespace SimpleProxy.UnitOfWork
 {
     using System;
     using Microsoft.EntityFrameworkCore;
     using Microsoft.Extensions.DependencyInjection;
+    using Interfaces;
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Resolves registered EF Core contexts without creating another provider or database
+    /// </summary>
     public class UnitOfWorkFactory : IUnitOfWorkFactory
     {
-        /// <summary>
-        /// The Services Builder Instance
-        /// </summary>
-        private readonly IServiceProvider services;
+        private readonly IServiceProvider Services;
 
         /// <summary>
-        /// Initialises a new instance of the <see cref="UnitOfWorkFactory"/>
+        /// Initializes context resolution with the current service provider
         /// </summary>
-        /// <param name="services">Services Collection</param>
+        /// <param name="services">Provider owning the context lifetime</param>
         public UnitOfWorkFactory(IServiceProvider services)
         {
-            this.services = services;
+            this.Services = services;
         }
 
-        /// <inheritdoc />
-        public IUnitOfWork Create<TDbContextType>() where TDbContextType : DbContext
+        /// <inheritdoc/>
+        public TDbContextType Create<TDbContextType>() where TDbContextType : DbContext
         {
-            var options = new DbContextOptionsBuilder<DatabaseContext>()
-                .UseInMemoryDatabase("Test Database")
-                .Options;
+            return (TDbContextType)this.Create(typeof(TDbContextType));
+        }
 
-            var dbContext = ActivatorUtilities.CreateInstance<TDbContextType>(this.services, options);
-            if (dbContext == null)
+        /// <inheritdoc/>
+        public DbContext Create(Type dbContextType)
+        {
+            ArgumentNullException.ThrowIfNull(dbContextType);
+
+            if (!typeof(DbContext).IsAssignableFrom(dbContextType))
             {
-                throw new ArgumentNullException(nameof(dbContext));
+                throw new ArgumentException("The registered type must derive from DbContext", nameof(dbContextType));
             }
 
-            return new UnitOfWork<TDbContextType>(dbContext);
+            return (DbContext)this.Services.GetRequiredService(dbContextType);
         }
     }
 }

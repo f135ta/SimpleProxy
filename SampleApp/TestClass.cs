@@ -1,72 +1,26 @@
 namespace SampleApp
 {
-    using System;
+    using System.Threading;
     using System.Threading.Tasks;
-    using Microsoft.Extensions.Logging;
-    using SimpleProxy.Caching;
-    using SimpleProxy.Diagnostics;
-    using SimpleProxy.Logging;
 
     /// <summary>
-    /// Sample Class used to demonstrate the SimpleProxy Interception
+    /// Provides ordinary target operations independent of aspect implementation
     /// </summary>
-    public class TestClass : ITestClass
+    internal sealed class TestClass : ITestClass
     {
-        /// <summary>
-        /// The Logger
-        /// </summary>
-        private readonly ILogger logger;
+        private int Counter;
 
-        /// <summary>
-        /// Initialises a new instance of the <see cref="TestClass"/>
-        /// </summary>
-        /// <param name="loggerFactory">Logger Factory</param>
-        public TestClass(ILoggerFactory loggerFactory)
+        /// <inheritdoc/>
+        public int GetNext() => Interlocked.Increment(ref this.Counter);
+
+        /// <inheritdoc/>
+        public async Task<int> GetLengthAsync(string text)
         {
-            this.logger = loggerFactory.CreateLogger<TestClass>();
+            await Task.Yield();
+            return text.Length;
         }
 
-        /// <summary>
-        /// Test Method
-        /// </summary>
-        [Log(LogLevel.Debug)]
-        [Diagnostics]
-        [Cache]
-        public DateTime TestMethod()
-        {
-            var dateTime = DateTime.Now;
-
-            this.logger.LogInformation("====> The Real Method is Executed Here! <====");
-
-            return dateTime;
-        }
-
-        /// <summary>
-        /// Test Method With Expire Policy
-        /// </summary>
-        [Log(LogLevel.Debug)]
-        [Diagnostics]
-        [Cache(MillisecondsToExpire = 20000)]
-        public DateTime TestMethodWithExpirationPolicy()
-        {
-            var dateTime = DateTime.Now;
-
-            this.logger.LogInformation($"====> The Real Method With Expiration is Executed Here! <====");
-
-            return dateTime;
-        }
-
-        [Log(LogLevel.Debug)]
-        [Diagnostics]
-        [Cache]
-        public Task<DateTime> TestMethodAsync()
-        {
-            var dateTime = DateTime.Now;
-
-            this.logger.LogInformation("====> The Real Async Method is Executed Here! <====");
-
-            return Task.FromResult(dateTime);
-        }
+        /// <inheritdoc/>
+        public ValueTask<int> GetLengthValueAsync(string text) => ValueTask.FromResult(text.Length);
     }
-
 }

@@ -1,76 +1,95 @@
-﻿using Arch.EntityFrameworkCore.UnitOfWork;
-
-
+#nullable enable
 namespace SimpleProxy.UnitOfWork
 {
-    using System.Linq;
-    using Extensions;
-    using Interfaces;
+    using Core.Aop;
     using Microsoft.EntityFrameworkCore;
+    using Interfaces;
+    using System;
+    using System.Threading.Tasks;
 
     /// <summary>
-    /// Unit of Work Interceptor
+    /// Supplies a registered context and saves only after successful target completion
     /// </summary>
-    public class UnitOfWorkInterceptor : IMethodInterceptor
+    public sealed class UnitOfWorkInterceptor : AsyncMethodAspect
     {
-        /// <summary>
-        /// Unit of Work Factory
-        /// </summary>
-        private readonly IUnitOfWorkFactory unitOfWorkFactory;
+        private const string ContextKey = "SimpleProxy.UnitOfWork.Context";
+        private readonly IUnitOfWorkFactory Factory;
 
         /// <summary>
-        /// Unit of Work Attribute
+        /// Initializes context resolution from the actual dependency scope
         /// </summary>
-        private UnitOfWorkAttribute unitOfWorkAttribute;
-
-        /// <summary>
-        /// Unit of Work
-        /// </summary>
-        private IUnitOfWork unitOfWork;
-
-        /// <summary>
-        /// Initialises a new instance of the <see cref="UnitOfWorkInterceptor"/>
-        /// </summary>
-        /// <param name="unitOfWorkFactory">Unit of Work Factory</param>
+        /// <param name="unitOfWorkFactory">Factory resolving container-owned contexts</param>
         public UnitOfWorkInterceptor(IUnitOfWorkFactory unitOfWorkFactory)
         {
-            this.unitOfWorkFactory = unitOfWorkFactory;
+            this.Factory = unitOfWorkFactory;
         }
 
-        /// <inheritdoc />
-        public void BeforeInvoke(InvocationContext invocationContext)
-        {
-            this.unitOfWorkAttribute = invocationContext.GetOwningAttribute() as UnitOfWorkAttribute;
-            var dbContextType = this.unitOfWorkAttribute?.DbContextType;
-            var uowPropertyPosition = invocationContext.GetParameterPosition<IUnitOfWork>();
-            var uow = invocationContext.GetParameterValue<IUnitOfWork>(uowPropertyPosition);
+        /// <inheritdoc/>
+        public override bool RequiresAsynchronousOperation => false;
 
-            // If the Unit of Work is already set - skip the interception
-            if (uow != null)
+        /// <inheritdoc/>
+        public override void Before<TArguments, TResult>(ref InvocationContext<TArguments, TResult> invocation)
+        {
+            var attribute = (UnitOfWorkAttribute)invocation.GetOwningAttribute()!;
+            var position = invocation.GetParameterPosition(attribute.DbContextType);
+
+            ValidatePosition(position);
+
+            var context = invocation.GetParameterValue<DbContext?>(position) ?? this.Factory.Create(attribute.DbContextType);
+            invocation.SetParameterValue(position, context);
+
+            if (attribute.SaveChanges)
             {
-                return;
+                invocation.SetTemporaryData(ContextKey, context);
+            }
+        }
+
+        /// <inheritdoc/>
+        public override void After<TArguments, TResult>(ref InvocationContext<TArguments, TResult> invocation)
+        {
+            if (invocation.GetTemporaryData(ContextKey) is DbContext context)
+            {
+                context.SaveChanges();
+            }
+        }
+
+        /// <inheritdoc/>
+        public override ValueTask BeforeAsync<TArguments, TResult>(AsyncInvocationContext<TArguments, TResult> invocation)
+        {
+            var attribute = (UnitOfWorkAttribute)invocation.GetOwningAttribute()!;
+            var position = invocation.GetParameterPosition(attribute.DbContextType);
+
+            ValidatePosition(position);
+
+            var context = invocation.GetParameterValue<DbContext?>(position) ?? this.Factory.Create(attribute.DbContextType);
+            invocation.SetParameterValue(position, context);
+
+            if (attribute.SaveChanges)
+            {
+                invocation.SetTemporaryData(ContextKey, context);
             }
 
-            // Get the Generic Type Definition
-            var methodInfo = this.unitOfWorkFactory.GetType().GetMethods().FirstOrDefault(p => p.IsGenericMethod && p.Name == nameof(this.unitOfWorkFactory.Create));
-
-            // Build a method with the DB Context Type
-            var method = methodInfo?.MakeGenericMethod(dbContextType);
-
-            // Create the new UnitOfWork
-            this.unitOfWork = (IUnitOfWork)method?.Invoke(this.unitOfWorkFactory, null);
-
-            // Replace the UOW on the method with the new one
-            invocationContext.SetParameterValue(uowPropertyPosition, this.unitOfWork);
+            return ValueTask.CompletedTask;
         }
 
-        /// <inheritdoc />
-        public void AfterInvoke(InvocationContext invocationContext, object methodResult)
+        /// <inheritdoc/>
+        public override async ValueTask AfterAsync<TArguments, TResult>(AsyncInvocationContext<TArguments, TResult> invocation)
         {
-            // Save Changes
-            if (this.unitOfWorkAttribute.SaveChanges)
+            if (invocation.GetTemporaryData(ContextKey) is DbContext context)
             {
-                this.unitOfWork.SaveChanges();
+                await context.SaveChangesAsync(invocation.CancellationToken).ConfigureAwait(false);
+            }
+        }
+
+        /// <summary>
+        /// Rejects methods missing the declared context parameter before target execution
+        /// </summary>
+        /// <param name="position">Matching parameter position or minus one</param>
+        private static void ValidatePosition(int position)
+        {
+            if (position < 0)
+            {
+                throw new InvalidOperationException("The intercepted method must accept the DbContext type declared by UnitOfWorkAttribute");
             }
         }
     }

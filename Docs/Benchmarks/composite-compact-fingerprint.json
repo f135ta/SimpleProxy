@@ -1,0 +1,770 @@
+{
+  "capturedUtc": "2027-01-01T01:06:44.034874+00:00",
+  "sourceFiles": [
+    {
+      "path": ".editorconfig",
+      "sha256": "1797081959bd5f24de3722cd9b0611f5ca32a1b23ba4b7339644a0778d878887"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "74a97ea0dfde8f0f9afb46bdcbb664a2eaf433ea06d9cbad34d0e43ebeaa7be3"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "e22582ab4cccb399dc471eda5c7cb660883a9ea7b36b00d7ebc99980ced80578"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/ApplicationAspectBenchmarks.cs",
+      "sha256": "9f7c7da0c93b4aa2b461cf5c2ab895c1466671b609990cdcd80784ea6c7d7640"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/AsyncAspectBenchmarks.cs",
+      "sha256": "e4026759d2b0f464dd9952e726d76b0acf8cde591bcdc53aa864f73766661b53"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/BenchmarkService.cs",
+      "sha256": "4813623ff711f12d1eea1cecb7fc09d2b98a4a1f76f953b68625edc99cbd3da5"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/BusinessShape.cs",
+      "sha256": "7fa6e96c89f7f3db5600f98fd206652e4f31275af143053942266b032a4bed44"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/CompositeBenchmarks.cs",
+      "sha256": "6d8f61bfe80416318b952c2f76bd862821496bd012288cbd00d282786f72ad6b"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/GeneratedAopBenchmarks.cs",
+      "sha256": "42172d4f5f0c0b6dce493aae665363dd99c97adcd655953665f1d42c0d415246"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/HookMode.cs",
+      "sha256": "3ff57596cfc5d65e556dd2ecce8b5f84f49806331041620a706315b7850b9d9c"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/IBenchmarkService.cs",
+      "sha256": "1e06e5683464b035cc77c5ed5c7c26da0d83dc6c3548cd3ca4b5b4a0e883f0b1"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/MeasureAttribute.cs",
+      "sha256": "a9c8b94d085e47601a3ae738ca625e68676af1512d701d0eb6fd1b2ada54be2e"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/MeasureInterceptor.cs",
+      "sha256": "167f5a21395f2aa91f4133bb0cfbb0c9ea57718b9f3a5f7d10b31d6453eb2636"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/Program.cs",
+      "sha256": "822cbb24c37483b684774e94b6faabd4952ccca79038f7c4c29edec9f9142ac9"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/ProxyBenchmarks.cs",
+      "sha256": "af7f4c5481d6c625b8710e06dd27baafcefafd339393e0e66f0afc3fdd31f82d"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/SimpleProxy.Benchmarks.csproj",
+      "sha256": "d757ee28708c4cde4c48027315c4a2ccbaad62ca77b6c412f77c60eb41dfca7f"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/Workloads/AlternativeService.cs",
+      "sha256": "82318daf4fccd770472e416834e55a4150669a0d92192e56813340c689942096"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/Workloads/ApplicationService.cs",
+      "sha256": "097067d60d1a47d6858de3dee9a4bdedb7bc19c1fb7516e9c5e03170dad01a4f"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/Workloads/BusinessService.cs",
+      "sha256": "09833599b2a1fe79a503a6a26db934bf115bbf06057354f576361f512b9227ff"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/Workloads/IAlternativeService.cs",
+      "sha256": "0ae9de5b792886300358e7d5706952c20bbc810efe9140bdc4924e1258ac9668"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/Workloads/IApplicationService.cs",
+      "sha256": "6b84cd6d8a274f989d033e694a50d0361fc57d13ff24aa91c5ad09846500e90b"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/Workloads/ILargeBusinessService.cs",
+      "sha256": "baa1670f82bdef80cc827da124e83106a6e0eb1e844f4de349351429363d0f39"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/Workloads/IMediumBusinessService.cs",
+      "sha256": "d742b51cf5588a1e5cd55cb75b9f90580cbcc03b415eb0394d6954adb0986bb5"
+    },
+    {
+      "path": "Benchmarks/SimpleProxy.Benchmarks/Workloads/ISmallBusinessService.cs",
+      "sha256": "61efd2157be8da9613478852548682f3efbf3d4626cd5e0963c152277f56b4e7"
+    },
+    {
+      "path": "Directory.Build.props",
+      "sha256": "a9675b58054f73b3d728ebba44ea2cc1df3d2ed917d5bde8755b6d38d699dbb3"
+    },
+    {
+      "path": "Docs/Benchmarks/memory-optimized-application.json",
+      "sha256": "67427374d786456765719d17f105219ad92ba19e8a6d19ba9ef31384d660fbb7"
+    },
+    {
+      "path": "Docs/Benchmarks/memory-optimized-application.md",
+      "sha256": "f39221b71042e6bd09dcc8d657213fc727963eeab188543d8c2bb7bb00fb53da"
+    },
+    {
+      "path": "Docs/Benchmarks/memory-optimized-async.json",
+      "sha256": "d9166603bf925ad1b0e49bff89d782132fad3ec2a05408f608c7966063044e6a"
+    },
+    {
+      "path": "Docs/Benchmarks/memory-optimized-async.md",
+      "sha256": "24aa344da7c2525b26f81891c95af8d7bec0a5b116fde5603d0f6f79d5946a1c"
+    },
+    {
+      "path": "Docs/Benchmarks/memory-optimized-core.json",
+      "sha256": "57eb32a63db6ffa67dd2337bb8221e88297045f38ccc00700323c89223b0871e"
+    },
+    {
+      "path": "Docs/Benchmarks/memory-optimized-core.md",
+      "sha256": "363ee7b7c9592c2b5a0234bb770fc8e570248c4c0c8a21605a393a69e3fef426"
+    },
+    {
+      "path": "Docs/Benchmarks/memory-optimized-probe.json",
+      "sha256": "3246b36619ae32ead25459aa7ccf727d7dddbba04fefb5f67ec84505e07e55f3"
+    },
+    {
+      "path": "Docs/Benchmarks/memory-optimized-probe.md",
+      "sha256": "2d9de82cb6c492a53091e4d24d86e17fc093a0ccb2649d355f324534534f5642"
+    },
+    {
+      "path": "Docs/Benchmarks/memory-probe.json",
+      "sha256": "845b8eca94e1bd3750f9e2224a8f113007490c98751e9b96d4660f6e8bb322ef"
+    },
+    {
+      "path": "Docs/Benchmarks/memory-probe.md",
+      "sha256": "5287353f3eace78a0dc997786451c2544886ab96c6aac2acfe22d71df64d1ba2"
+    },
+    {
+      "path": "Docs/Benchmarks/package-baseline-long.json",
+      "sha256": "175984759d24256aa550bc5b293421ee3b1ab5820ae44c84defa759beb5f7d00"
+    },
+    {
+      "path": "Docs/Benchmarks/package-baseline-long.md",
+      "sha256": "a52a92d1d96f2ba67fa2eddf6e0f16b03e2d988f86cb4abd2412afcef411350a"
+    },
+    {
+      "path": "Docs/Benchmarks/release-application.json",
+      "sha256": "26104a62e14628cd18905192a1e15abfd96f93776700a61db4509e12accb80df"
+    },
+    {
+      "path": "Docs/Benchmarks/release-application.md",
+      "sha256": "35889d6bbbee8d365c0f2eca1ca156e9f21fe14001bc6bbe7e99aa978a02c4a5"
+    },
+    {
+      "path": "Docs/Benchmarks/release-async.json",
+      "sha256": "da6057789ef21b8a29f5295e42220f226a424d38f8ec251b0de14ca988f18085"
+    },
+    {
+      "path": "Docs/Benchmarks/release-async.md",
+      "sha256": "d47e1d80b520564fccd932b5ec3d889b617ec898c6d7ecb34f55e391b154df31"
+    },
+    {
+      "path": "Docs/Benchmarks/release-core.json",
+      "sha256": "26b2f8a4908ff44d48d3169fccd1340376255d557beebe86e8584404b9cda17d"
+    },
+    {
+      "path": "Docs/Benchmarks/release-core.md",
+      "sha256": "73025a108753aed338b4f29d555695ca0507bd36e1e1a17c85afdac9e4c900c9"
+    },
+    {
+      "path": "Docs/IssueReview.md",
+      "sha256": "7e95f18e1e98971f0fc483eef8712fb6e625440349c30dfca409b8ff45cd3cb7"
+    },
+    {
+      "path": "Docs/Modernization.md",
+      "sha256": "d56c80a1c0895c166d8f34b18d08ae2731d3f9f0ad42a9b23eacfc1ef3561dfe"
+    },
+    {
+      "path": "Docs/Performance.md",
+      "sha256": "b7c4c16054418afa73ab52e9d513799065ee2f8cf02bbb184316032dcdaab22c"
+    },
+    {
+      "path": "Docs/ReleaseNotes.md",
+      "sha256": "c9c96636b42b0adcbd09a522c238e4262258147d81fdbdafd1f52a6f380d6ce5"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "49ef1981dfa91a9354f3a7aea97702dae463233655f7a1fd7e1ee6d37ccedb95"
+    },
+    {
+      "path": "NuGet.Config",
+      "sha256": "f545a7e2ea14ac53cdfb91217cae67b8ff14275313f6298f9a3331d205b6c948"
+    },
+    {
+      "path": "README.md",
+      "sha256": "29357336bf46055cc137fc800465ae8f989ec39b8c7b2d7a27624084e8cdb4ac"
+    },
+    {
+      "path": "SampleApp/ITestClass.cs",
+      "sha256": "39c7241e6e853ff0dae011e9367f55768a9e038678e8a1e2e6a85ad8d3e80942"
+    },
+    {
+      "path": "SampleApp/Program.cs",
+      "sha256": "ef199e0597dcc4c3485b2e1ba3e1d211130c4b82addf95e4f8db2f54ebdef039"
+    },
+    {
+      "path": "SampleApp/SampleApp.csproj",
+      "sha256": "58cab9ac990355855dabf3e592baa23e9b2d33d95fb65547f042169654ff2b47"
+    },
+    {
+      "path": "SampleApp/TestClass.cs",
+      "sha256": "e9779d4ac5a00c91f8d981c15aeac5536d9583043db0969d97db644d575856b0"
+    },
+    {
+      "path": "SimpleProxy.Caching/ArgumentCacheKey.cs",
+      "sha256": "5e0a351764833b52a610a429f17bbab3f9d8b5498403d216307109b7f82bfc70"
+    },
+    {
+      "path": "SimpleProxy.Caching/CacheAttribute.cs",
+      "sha256": "3417b2b5dccde97e6ff116b7f9a36c8edf44f6a0b4fa2e3294993002c027dc57"
+    },
+    {
+      "path": "SimpleProxy.Caching/CacheInterceptor.cs",
+      "sha256": "25e8ff886cb7ce99b5ed2a7c9ac01110c4849ca09ee7f8f23865eb2a83a049e9"
+    },
+    {
+      "path": "SimpleProxy.Caching/SimpleProxy.Caching.csproj",
+      "sha256": "2e5e41e775a5eeaa07e25827672d0af59accbe4f1c1960e483527487eac1f406"
+    },
+    {
+      "path": "SimpleProxy.Diagnostics/DiagnosticsAttribute.cs",
+      "sha256": "8798e6873b52e4c38ddb02d26f23d39df3dbd0a194bbb62a86c203e4646683ef"
+    },
+    {
+      "path": "SimpleProxy.Diagnostics/DiagnosticsInterceptor.cs",
+      "sha256": "0e74c1c542772756f76a4a5eb00c22770518a958b3fa95e3f120839c82145f28"
+    },
+    {
+      "path": "SimpleProxy.Diagnostics/Extensions/LoggingExtensions.cs",
+      "sha256": "c5270d7882952884aabc6523925fa578410fc4c2b7e2847b79b2d90fe8f3cfdb"
+    },
+    {
+      "path": "SimpleProxy.Diagnostics/SimpleProxy.Diagnostics.csproj",
+      "sha256": "2e5e41e775a5eeaa07e25827672d0af59accbe4f1c1960e483527487eac1f406"
+    },
+    {
+      "path": "SimpleProxy.Generators/AnalyzerReleases.Shipped.md",
+      "sha256": "fc87fe7680c1fdfaaa686924ce1605431893ee14d2492be493b3f51849cc120b"
+    },
+    {
+      "path": "SimpleProxy.Generators/AnalyzerReleases.Unshipped.md",
+      "sha256": "ab0f72c69f90aed9bae312b9223fd7990434850fd8a6fe2b40a6a4261b2fedeb"
+    },
+    {
+      "path": "SimpleProxy.Generators/AspectProxyEmitter.cs",
+      "sha256": "420cea081ed9023a1ba9e9f016766aeba57b0881fa6f2afce998adafe44b23bb"
+    },
+    {
+      "path": "SimpleProxy.Generators/ProxyIncrementalGenerator.cs",
+      "sha256": "511bddc5fc3775ca1771ca2fe476b8f3e795e4707a37dd3728a7fc0d952b6d8b"
+    },
+    {
+      "path": "SimpleProxy.Generators/ProxySource.cs",
+      "sha256": "3453729c6b43ef6ec2c8cb87a45024711227161d996abddc7ae5d4f4ff208ee2"
+    },
+    {
+      "path": "SimpleProxy.Generators/ProxySourceEmitter.cs",
+      "sha256": "fa767dd44df39d298b4dba71d2f0947f645dab1e2989f3b5b6e2ec424af93886"
+    },
+    {
+      "path": "SimpleProxy.Generators/SimpleProxy.Generators.csproj",
+      "sha256": "48bd3f6397454b70887c57252dbfdf4b1058d34ec0b327bc6871519fa7848577"
+    },
+    {
+      "path": "SimpleProxy.Logging/Extensions/LoggingExtensions.cs",
+      "sha256": "eb201298e9d0b385bcf431ba54c0356b5a095e662b817eaadf1c827479ea5f8d"
+    },
+    {
+      "path": "SimpleProxy.Logging/LogAttribute.cs",
+      "sha256": "5f18bdf32621698a3e6696a892e362ff14ab2bf6607dd85927191d6354533e97"
+    },
+    {
+      "path": "SimpleProxy.Logging/LogInterceptor.cs",
+      "sha256": "a941e5b22822d912f49963a555ed1cf23526a0b07504d79af64b48c5f3c44e41"
+    },
+    {
+      "path": "SimpleProxy.Logging/SimpleProxy.Logging.csproj",
+      "sha256": "2e5e41e775a5eeaa07e25827672d0af59accbe4f1c1960e483527487eac1f406"
+    },
+    {
+      "path": "SimpleProxy.UnitOfWork/DatabaseContext.cs",
+      "sha256": "8fc3df3af24f0e672bc0c0979b3511b1645630c2c33a44d2ce33537e11a0fc11"
+    },
+    {
+      "path": "SimpleProxy.UnitOfWork/IUnitOfWorkFactory.cs",
+      "sha256": "c859d3e4463c9738cd8f94cd08e8e81031540cd246ba5043c35cf5c35bc1f816"
+    },
+    {
+      "path": "SimpleProxy.UnitOfWork/SimpleProxy.UnitOfWork.csproj",
+      "sha256": "bcc485abacb18fd819aee70db2fbb6e84c06acb44c3b631763f8f4c369302464"
+    },
+    {
+      "path": "SimpleProxy.UnitOfWork/UnitOfWorkAttribute.cs",
+      "sha256": "61fa776d9ce24b6f80421240e6a7afef4a2859eb71b2e9f31ecf821711e7883f"
+    },
+    {
+      "path": "SimpleProxy.UnitOfWork/UnitOfWorkFactory.cs",
+      "sha256": "f653303e614d7679a8ed0dfcffb2402303606c61ac2bd2f3010bcd0008e88c42"
+    },
+    {
+      "path": "SimpleProxy.UnitOfWork/UnitOfWorkInterceptor.cs",
+      "sha256": "a0d80bc31ae853e4e1827fa1bca19f6cc3be2047e14f17d047b90a4c40bc51d4"
+    },
+    {
+      "path": "SimpleProxy.sln",
+      "sha256": "f485266c014f0358dc3057a8af83bed65832c2977ec5ffe4ddf23f07d7d5101e"
+    },
+    {
+      "path": "SimpleProxy/Attributes/MethodInterceptionAttribute.cs",
+      "sha256": "cea1181f7ed356e17ffa795f3bc5f4d5941283f6bef4f63bc15076b1067b4e1d"
+    },
+    {
+      "path": "SimpleProxy/Configuration/SimpleProxyConfiguration.Aspects.cs",
+      "sha256": "caf88b8b4a9ed5df72b2b4803ec4edaaf41e53fc7b3a235d32927381ccd67a33"
+    },
+    {
+      "path": "SimpleProxy/Configuration/SimpleProxyConfiguration.cs",
+      "sha256": "e5b0e1df0ee3819a18e56c29180a83ee82fb63c43962ac0c631334c38efe3243"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/AopPipeline.Task.cs",
+      "sha256": "7fb458749dad4cd3e1d79485c80f2d5fb5dd78e5fbf7ebba4357bb8e9fc35aef"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/AopPipeline.TaskVoid.cs",
+      "sha256": "9ef324452dfb0c1217aac222f82648f98a0ef4e418e2362f1c62bffbd81fe0c9"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/AopPipeline.ValueTask.cs",
+      "sha256": "e0386a33e04cb878004d6676b3e7b998ec424b87b7611d07c5021cf128f16b50"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/AopPipeline.ValueTaskVoid.cs",
+      "sha256": "4d3b99f5e9ebec60feab5f94d6f400da0b009d95476668637ab24e999dd8273b"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/AopPipeline.cs",
+      "sha256": "e3c7377c8adfd98741f459c8ce4e31e90db9cd9a6773fbcbe73be1f031cb8fbb"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/ArgumentValue.cs",
+      "sha256": "5c8a6a058653500042d1de4a101650df0197a9d6d90136dcf11481f373fd606e"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/AspectBinding.cs",
+      "sha256": "1a57f42a743ba29081997fdcab6b4e1fecd3d97fad3a9c6c978aabb64265a9ad"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/AspectOrder.cs",
+      "sha256": "9311721200af1f744e1eb368355c3d7cf0a5cd793258662b2ce3ca1545533181"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/AspectPlan.cs",
+      "sha256": "f8ed2f06544ee5775f403a8ddf7bb4112613a188058c4c89a9bc34ae5b8a9feb"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/AspectRegistration.cs",
+      "sha256": "499a479769d08058969215b1abfb731e2e493e23c19aa64dd99088225124a3fe"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/AspectScope.cs",
+      "sha256": "6529f3429992e9232e2e8e34e7e6c289881c67c4de2672ca7262ac954fee178b"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/AsyncInvocationContext.cs",
+      "sha256": "de606574a458854a29022d36492fc0b9dac06d4e107117087298c2407529ced1"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/AsyncMethodAspect.cs",
+      "sha256": "009b07bf5aa20f06306d4a00947b5457df7fbbcb3fd4106e0ff5dc8051e5fdc1"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/IAsyncMethodAspect.cs",
+      "sha256": "0331e829b51dec7d8052540276eda31139ef490a0dea1efa77551164e787e731"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/IInvocationArguments.cs",
+      "sha256": "2f24662764ae8dd9696cdddf7c48c0e1cb106cde1eda7263a207a4014a4ccb2a"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/IMethodAspect.cs",
+      "sha256": "67c9fa11a851cff3421f3bc6e43f0231401f07a461c9c7ac86a4a014fa138e09"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/IProxyOwnership.cs",
+      "sha256": "cfcadfdd5188d3c526656e0c9bdfdf6aa9a0ddb683fc933459961b5def5e0f30"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/ITargetInvoker.cs",
+      "sha256": "3deade533c032d39d89c515457c9847b8d39edebe5b76522210d52b502fa110c"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/ITargetResultObserver.cs",
+      "sha256": "d7f52d468216a03e0d3e4f35f7ae122265855aec94dd0f208c801acb8174b3a3"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/InvocationContext.cs",
+      "sha256": "43b7414e86d436f439171aee84d6e6ef431662f3a2d806919200a33d78a8211c"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/InvocationStage.cs",
+      "sha256": "e7bd4e901dc7a24718d69094a386694767545259f0fd7002d1952819db8adabe"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/MethodAspect.cs",
+      "sha256": "7c92531f0690a58b35bd4928f9ccff750d30070cfbf80156ee3fe1ccfb5db9b9"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/MethodSite.cs",
+      "sha256": "86f026dab19d2135234329e579cc20ae59c2c0d09e1110c480a169558894b5ee"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/ProxyPlan.cs",
+      "sha256": "2f7823cc9d7dd7078ac65c799152cd8e93aada2326c9deb38ed54b1cae14c577"
+    },
+    {
+      "path": "SimpleProxy/Core/Aop/TargetOwnership.cs",
+      "sha256": "c4aaada0b15b373c545a990364a458a8ba70d67c1598ea5d6b8efb0989c680f0"
+    },
+    {
+      "path": "SimpleProxy/Core/Contracts/NotEmptyAttribute.cs",
+      "sha256": "f28ab8102e6e41b10181bdb4217a422e9769fe4fd0047e018345e54a926dd4a6"
+    },
+    {
+      "path": "SimpleProxy/Core/Contracts/NotNullAttribute.cs",
+      "sha256": "8b8125601b31d622b899e1135eb6c7d014903c2f7cf6223871118f9adc7dce71"
+    },
+    {
+      "path": "SimpleProxy/Core/Contracts/ParameterContractAspect.cs",
+      "sha256": "c99aac72713d7dea6c2e439ca3360e903918776b67a68da630d8ae7843d666e6"
+    },
+    {
+      "path": "SimpleProxy/Core/Generation/GenerateProxyAttribute.cs",
+      "sha256": "5cf294580f37b352f3b5db013c41e0f5eb68c52a4f5feb16a3b0cb45e6b9bbf3"
+    },
+    {
+      "path": "SimpleProxy/Core/Generation/GeneratedProxyFactory.cs",
+      "sha256": "44a36e48876914206f096e0805dd8d8f005c96a1345536fe2764f967e2af1042"
+    },
+    {
+      "path": "SimpleProxy/Core/Generation/GeneratedProxyRegistry.cs",
+      "sha256": "01f31e9d4ce1be2660677d5b07342152d16ad853da09a1b71632bbbc6418ff49"
+    },
+    {
+      "path": "SimpleProxy/Core/Generation/NoResult.cs",
+      "sha256": "0641bc6c155c298bab65f8a96b53e0e859c89e0e50c90f5583fc37838d392cbf"
+    },
+    {
+      "path": "SimpleProxy/Core/README.md",
+      "sha256": "396b87ae0dbf6171d90008521aa20ce1f3ac1e723cb65da7433f7218aab7fc0c"
+    },
+    {
+      "path": "SimpleProxy/Extensions/ServiceCollectionExtensions.cs",
+      "sha256": "1c90185b34da10527afcad43e6202ee1cbfcb1ce59b06c6a0c963a54ca490d61"
+    },
+    {
+      "path": "SimpleProxy/Proxy.cs",
+      "sha256": "396e50d68cdd32a3fd9d049e2657ae9b414c35ce5f6e9ccec71da2675266fad1"
+    },
+    {
+      "path": "SimpleProxy/SimpleProxy.csproj",
+      "sha256": "aff7ea13b781df706a6f637613cb63e131e74f6d65c936472dc0f0a63b07c490"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/AopOffsetAttribute.cs",
+      "sha256": "c4d3574081892cae8c4fe6161b8987fee5bf09cdfe001ffaa943ee5167f3578b"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/AsyncReturnShape.cs",
+      "sha256": "f6eb7f75374fe593d7ce2c64ffd716577fef669fae69ad7ca7d61440204f9563"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/CacheCompositionTests.cs",
+      "sha256": "6054aa85dcb11917437cf7b225399e99937ccf0b36990ed6469a70c497ce303d"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/CallRecorder.cs",
+      "sha256": "3fa7e6d56f4f4a470ba9cd98c28afe71a1a24d6789bbd54f8c49f1d975130d83"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/CompactPlanTests.cs",
+      "sha256": "38b3ea1da21fb06772d054c07bf300fb9914d3ee0082fcc35f5a4ee3a5e10d6d"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/ContextService.cs",
+      "sha256": "084aae22cf4bc2fcd01f065bebfb9b1472d1197e8ad38ccdc8c017eb3fe1beca"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedAopService.cs",
+      "sha256": "fcd7a721a757478f34ced14ba9bc59c672b938c465c12462ebf3425e3c6f2e8a"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedAopTests.cs",
+      "sha256": "cae8de44b96b80a5f3ea21f02d57cd6a0907229d9afeec5481227505672ebe45"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedBoundaryTests.cs",
+      "sha256": "6b90e24003726985ccd5d0f98f52a10f5b3bb950e20e0222c45ae01a4fdd0377"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedCacheTests.cs",
+      "sha256": "0c1248fdcd9fa1521398495a73c8641e75cbbcaaa3742951e62c7dd011849e36"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedContractTests.cs",
+      "sha256": "05383968bb25b1dc217aca05d488a0f78cd1f921bd4906efc800eebaaec2f834"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedFactoryTests.cs",
+      "sha256": "8656495922994345d0259ae1816961df21f6cb0bcb50511f864e507887c611e5"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedInvalidTaskTests.cs",
+      "sha256": "b149431b8fb2618ae9d3b2affd92b0379d98f8a19d83696cb1e2c1ca183381e3"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedLoggingTests.cs",
+      "sha256": "d3216b7bcf65a935343f7a29bb04aedf69d48e493657c5c7cca6727726fb5858"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedMetadataTests.cs",
+      "sha256": "57d7a469dca8858e7ef2ff074b4210439ef9f5a34789d2692a8a019ed2529ee8"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedOwnershipTests.cs",
+      "sha256": "025deac9abd15600690a2bdebce1d7ad782afe02e9dd644e1efa385f0a4701c2"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedParameterContractTests.cs",
+      "sha256": "b37442c2d6c9dc3507deb6a9d9b27c007eb3319286b5df9ab9c4ff2b5ddd8d76"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedPartialEntryTests.cs",
+      "sha256": "82ec30805afc538df5e631fabef383144be503a4da27cc20420ed62658ed7353"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratedUnitOfWorkAsyncTests.cs",
+      "sha256": "fd80c4952b2a1cc7391cff0d0d389e0d0e64f69953bf989cdc105c299f241bdd"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/GeneratorCompilationTests.cs",
+      "sha256": "1e363870ceb1e7c34aa3504bdef8273613378d9e0be827d93846ff4a55385662"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/IAdvancedAopContract.cs",
+      "sha256": "9991514dfd19258e7b1076cd958ccf304571734913dec8e73fe62165cc6a3c4e"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/IAutomaticAopContract.cs",
+      "sha256": "90601d35d69c6903968565896a7209a594b0138206be692e7e526f72c07cc8ab"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/IBoundaryContract.cs",
+      "sha256": "d5af11ce34b59dbd74bcdfecc95794d586f7de7c36b95e624b48ba772e691563"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/ICacheCompositionContract.cs",
+      "sha256": "967ce2e0c441639faa53357848767d6f0cedf1afecf1ca15380084e3e0c8704c"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/ICacheContract.cs",
+      "sha256": "d1790620334ad046917edce09cf9e452357cb6d6789ef6deb148d9b57ee4294b"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/ICompactPlanService.cs",
+      "sha256": "ae78988446e0f1cdb7cbfa8c1d44c99dbce857632edbcb9b5090989fc28e79b5"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/ICompactPlanSubset.cs",
+      "sha256": "b8315f3e3521aeb35b95184f111a565f60bdba1e32a5a5d7b91abe2cc6d0dfb8"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/IContextService.cs",
+      "sha256": "65852b28d406bbb36618df1b2af09010c51b996d69ba40359371efc7a2c3fe99"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/IGeneratedAopService.cs",
+      "sha256": "16c4648d490c2931940688a484019e24ad27e328cbfc4bc11cc295ea55acf097"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/IIntegerAopContract.cs",
+      "sha256": "5fb7b3bf028bb7698f525238eb5f831175db148537dc6393ae4aa952eeb8fb7b"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/IInvalidTaskContract.cs",
+      "sha256": "e1dab75d8065349521efbedad5927ba82851cc55c8b5b3ea91f91dc7009d88bb"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/ILoggingContract.cs",
+      "sha256": "9113ef0c008da2941adfead0fc5649610ae27e8496fa83463a9cccd9e49abc95"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/IMetadataContract.cs",
+      "sha256": "662a888f7c97dd164ac71bf112e3efb021bef8e1950a5b9ab5ebaeae06abe713"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/IMissingAopContract.cs",
+      "sha256": "d6e5ba0550578bcd86c26bbfbf35d6fae3bdbbcf9ee39fffb4717a147e57ac81"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/IOwnershipContract.cs",
+      "sha256": "a020dbefb99f2b956d03f1bc1725ac5c41cab0cef9a8ada2b1c69a1bfc8c9aef"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/IParameterContractService.cs",
+      "sha256": "bae198d4343d9ddb343e1df1aab600ad642e2a0d2fb03707d88a55388711fa9e"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/IStringAopContract.cs",
+      "sha256": "aa746354068fb317d385c15d19a3eb86ae72fd0f75d68e1db781bfcc96924fbd"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/ITrackedService.cs",
+      "sha256": "98af65e0b5d74af3c8e75ac960657c95b851511cd0a90eff61ed83ab56cf208b"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/ProxyRegistrationTests.cs",
+      "sha256": "e8df198fe7f1fba1df76b11673c8a822e9ae1de7d8b12176339dc75c5ac2c1ec"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/RecordingDbContext.cs",
+      "sha256": "98e485a5f9126230079baa032c7b0a3a8c0f52359eb2f00e97b5dce82f22fde2"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/ScopeMarker.cs",
+      "sha256": "49b1424c9e6ec00b4c2e58e96eba93d0ff31ec3e99871854284deeeeb081562a"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/SelectionAttribute.cs",
+      "sha256": "f6fefa81e1a2855b9aaf2c956ba02192cd2249371c82aec288c5db3f52d4b8a7"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/SharedPlanTests.cs",
+      "sha256": "f910706df3b43ab3bd2b4616e917abc2deea23ffcc002c0e16dcb2436b7a0f44"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/SimpleProxy.Tests.csproj",
+      "sha256": "c1d4997718405ff9d6ef3f51acbd67bd72a9a4093e814fd56de36792150925df"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/SingleEntryFailureTests.cs",
+      "sha256": "0be280cc20e9f0df64cefd6cef5fb48ab49a002aba0e057da3fda502ec4be64d"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/TrackAttribute.cs",
+      "sha256": "a681f76eeeb4cf8c2e5136d980dc2d04422273e1f4450755ce69a6ad66f5f9de"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/TrackInterceptor.cs",
+      "sha256": "62f58d73bb4c515afb17c0fcb61d0fc99b03f8c0bb59a4692904694781f1afb5"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/TrackedService.cs",
+      "sha256": "18c7488387b1f1f3e0fa52f930715a3f456a9269810712c14c1636394e2c515d"
+    },
+    {
+      "path": "Unit Tests/SimpleProxy.Tests/UnitOfWorkTests.cs",
+      "sha256": "225af9c56ce3dc77b9413bb539ab334d900c8cbc5e5fa4abaf37d006bfabeef0"
+    },
+    {
+      "path": "_config.yml",
+      "sha256": "91330137f6537697be5cf6f4f05651b945d920325cbea69601d95e3d06a68019"
+    },
+    {
+      "path": "eng/Measure-Memory.ps1",
+      "sha256": "38f4bb36e00cd3d3dba87eae6ae81daaffbedd0c04ca63df516d1422c0e2e906"
+    },
+    {
+      "path": "eng/MemoryProbe/IProbeService.cs",
+      "sha256": "2fea80a574ec02c5d719f6704966cf12e0b16eefdc0192d68b7c51847b53dfdc"
+    },
+    {
+      "path": "eng/MemoryProbe/MemoryProbe.csproj",
+      "sha256": "902415faff5bc8446258f4ed754a31f9e3c0f058e1e27ef398b1c70b025656af"
+    },
+    {
+      "path": "eng/MemoryProbe/ProbeAspect.cs",
+      "sha256": "2002fd5e0225e91ea44a5ca2285962df416629682c959ceb972821772cb4c24b"
+    },
+    {
+      "path": "eng/MemoryProbe/ProbeAttribute.cs",
+      "sha256": "67a4723fa2627ac101e487efc72c759f73f1d97b5583b82ad0f311e3bc0a0ac0"
+    },
+    {
+      "path": "eng/MemoryProbe/ProbeService.cs",
+      "sha256": "3d7035e59fdeaf6bf6f13e18cdb5afb154f81f028b559c91b824e22a0168161a"
+    },
+    {
+      "path": "eng/MemoryProbe/Program.cs",
+      "sha256": "ec715754c595740d3d1cdf235a389396eb564e0cb0378398b6b505733d81ed76"
+    },
+    {
+      "path": "eng/PackageConsumer/DoubleAspect.cs",
+      "sha256": "a095e6c0eb9c4435ebe9a9ae781a6df8998fd3afe99db12538987268d7f054d8"
+    },
+    {
+      "path": "eng/PackageConsumer/DoubleAttribute.cs",
+      "sha256": "cd6c520d75c21ed790f07e35de198728225a4ad30d7e4297b710caddcc052fe1"
+    },
+    {
+      "path": "eng/PackageConsumer/IWorker.cs",
+      "sha256": "8b0dd34adb182cd36421297098a9ab1b8700a5e26af668473e2a9e5de82d2162"
+    },
+    {
+      "path": "eng/PackageConsumer/PackageConsumer.csproj",
+      "sha256": "fbc965efbfaa5610d3e39db0d5de094879c03f32f6f7cd00e677c569f9df1ede"
+    },
+    {
+      "path": "eng/PackageConsumer/ProbeDbContext.cs",
+      "sha256": "1c7e728918fbe2da5b835e41f66b258c43bbec080bc6929ad8adfa6727b914c9"
+    },
+    {
+      "path": "eng/PackageConsumer/Program.cs",
+      "sha256": "9ba1146ecedf94db5509d0f8d5c2f408374b552cddb0404c9caef799b49c0dd6"
+    },
+    {
+      "path": "eng/PackageConsumer/Worker.cs",
+      "sha256": "6d2735628d8a89b9edcf59004bb1b4e1b92f63534f01cda7cb305b5241ccc044"
+    },
+    {
+      "path": "eng/Verify-Package.ps1",
+      "sha256": "55a6a732861e145c9ffe43400dc1066e5fa89353f99b9e814abfc499fe4af491"
+    },
+    {
+      "path": "global.json",
+      "sha256": "c2959c5ec1a0098bc9dd86d272371acec0b10cde1a4d6cc1f9c59993795290f9"
+    }
+  ],
+  "binariesSha256": {
+    "SimpleProxy/bin/Release/net11.0/SimpleProxy.dll": "b41b6e1e8d433474168b2c1ab01aa0a80bf6259c77fbb22fba9fa85ccfe17b70",
+    "SimpleProxy.Generators/bin/Release/netstandard2.0/SimpleProxy.Generators.dll": "31a35408fa9a7fef4b009218934c573a39f07be631f4dd1fbc07e2b03cc4053e",
+    "Benchmarks/SimpleProxy.Benchmarks/bin/Release/net11.0/SimpleProxy.Benchmarks.dll": "a9066a1ae75ad729a7bb64ca256a9227f4dce51005a3712fbabf20d4d2146f5a"
+  },
+  "resultStatus": "Completed: 59 cases with valid statistics and managed-allocation metrics; captured source and binaries verified unchanged after execution",
+  "completedUtc": "2027-01-01T01:22:46.790429+00:00",
+  "settings": "One launch, five warmups and twelve measurements requested; standard BenchmarkDotNet outlier handling",
+  "reportSha256": "42aced0b973972bd520f29e919038510ef93c3c966cecb0fb65b2e99638fa095",
+  "otherReports": {
+    "ProxyBenchmarks": {
+      "cases": 8,
+      "sha256": "41808901e697a77ff5f5ded07db958c485dda8415e06df6e0aac3e9a36675a95"
+    },
+    "AsyncAspectBenchmarks": {
+      "cases": 12,
+      "sha256": "9e3794ca9647ed1164a1af40da6990cfc34dc445bec6372bae3f4fee30cbf28c"
+    },
+    "ApplicationAspectBenchmarks": {
+      "cases": 3,
+      "sha256": "db95bf993987a4bf80839eaddd24144ec3807af2c809bb299cefe55090a5be47"
+    }
+  },
+  "verification": "Release solution build with warnings as errors; 172 tests passed, zero skipped; all five preview packages inspected and exercised by NuGet-only consumer; sample passed",
+  "limitations": "Windows .NET 11 JIT, local compute workloads and standard BenchmarkDotNet outlier handling; timings vary with host/JIT layout; no universal fastest or zero-allocation claim"
+}

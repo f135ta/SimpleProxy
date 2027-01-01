@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <Version>2027.0.0</Version>
+    <Authors>Robert Perry</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/f135ta/SimpleProxy</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>simpleproxy-logo.png</PackageIcon>
+    <PackageProjectUrl>https://github.com/f135ta/SimpleProxy</PackageProjectUrl>
+    <PackageTags>AOP;proxy;source-generator;interception;NativeAOT;trimming</PackageTags>
+    <Description>Source-generated aspect-oriented programming for .NET 11</Description>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="$(MSBuildThisFileDirectory)eng/NuGet.README.md" Pack="true" PackagePath="/README.md" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)assets/simpleproxy-logo.png" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+</Project>

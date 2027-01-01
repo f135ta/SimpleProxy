@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <SimpleProxyPackageVersion Condition="'$(SimpleProxyPackageVersion)' == ''">2027.0.0-verification</SimpleProxyPackageVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SimpleProxy" Version="$(SimpleProxyPackageVersion)" />
+    <PackageReference Include="SimpleProxy.Caching" Version="$(SimpleProxyPackageVersion)" />
+    <PackageReference Include="SimpleProxy.Diagnostics" Version="$(SimpleProxyPackageVersion)" />
+    <PackageReference Include="SimpleProxy.Logging" Version="$(SimpleProxyPackageVersion)" />
+    <PackageReference Include="SimpleProxy.UnitOfWork" Version="$(SimpleProxyPackageVersion)" />
+  </ItemGroup>
+</Project>

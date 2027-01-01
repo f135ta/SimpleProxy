@@ -1,43 +1,43 @@
-﻿namespace SimpleProxy.Diagnostics
+namespace SimpleProxy.Diagnostics
 {
-    using System;
     using System.Diagnostics;
-    using Interfaces;
+    using Core.Aop;
+    using Extensions;
     using Microsoft.Extensions.Logging;
-    using SimpleProxy;
 
     /// <summary>
-    /// Interceptor for Diagnostics Logging
+    /// Measures each invocation independently and reports both successful and failed completion
     /// </summary>
-    public class DiagnosticsInterceptor : IMethodInterceptor
+    public sealed class DiagnosticsInterceptor : MethodAspect
     {
-        private readonly Stopwatch diagnosticStopwatch;
+        private static readonly InvocationStateKey<long> TimestampKey = new InvocationStateKey<long>();
+        private readonly ILogger Logger;
 
         /// <summary>
-        /// The Logger
+        /// Initializes operation timing with a container-owned logger factory
         /// </summary>
-        private ILogger logger;
-
-        /// <summary>
-        /// Initialises a new instance of the <see cref="DiagnosticsInterceptor"/>
-        /// </summary>
+        /// <param name="loggerFactory">Logger factory</param>
         public DiagnosticsInterceptor(ILoggerFactory loggerFactory)
         {
-            this.diagnosticStopwatch = new Stopwatch();
-            this.logger = loggerFactory.CreateLogger<DiagnosticsInterceptor>();
+            this.Logger = loggerFactory.CreateLogger<DiagnosticsInterceptor>();
         }
 
-        /// <inheritdoc />
-        public void BeforeInvoke(InvocationContext invocationContext)
+        /// <inheritdoc/>
+        public override void Before<TArguments, TResult>(ref InvocationContext<TArguments, TResult> invocation)
         {
-            this.diagnosticStopwatch.Start();
+            if (this.Logger.IsEnabled(LogLevel.Information))
+            {
+                invocation.SetState(TimestampKey, Stopwatch.GetTimestamp());
+            }
         }
 
-        /// <inheritdoc />
-        public void AfterInvoke(InvocationContext invocationContext, object methodResult)
+        /// <inheritdoc/>
+        public override void Finally<TArguments, TResult>(ref InvocationContext<TArguments, TResult> invocation)
         {
-            this.diagnosticStopwatch.Stop();
-            this.logger.LogInformation($"Method executed in: {this.diagnosticStopwatch.ElapsedMilliseconds}ms");
+            if (this.Logger.IsEnabled(LogLevel.Information) && invocation.TryGetState(TimestampKey, out var started))
+            {
+                this.Logger.OperationMeasured(invocation.Site.TargetType.Name, invocation.Site.Name, Stopwatch.GetElapsedTime(started).TotalMilliseconds, invocation.Exception != null && !invocation.IsExceptionHandled);
+            }
         }
     }
 }

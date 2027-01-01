@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>SimpleProxy.AotConsumer</RootNamespace>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <SimpleProxyPackageVersion Condition="'$(SimpleProxyPackageVersion)' == ''">2027.0.0</SimpleProxyPackageVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AotContracts/AotContracts.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UsePackageReferences)' != 'true'">
+    <ProjectReference Include="../../SimpleProxy/SimpleProxy.csproj" />
+    <ProjectReference Include="../../SimpleProxy.Caching/SimpleProxy.Caching.csproj" />
+    <ProjectReference Include="../../SimpleProxy.Logging/SimpleProxy.Logging.csproj" />
+    <ProjectReference Include="../../SimpleProxy.Diagnostics/SimpleProxy.Diagnostics.csproj" />
+    <ProjectReference Include="../../SimpleProxy.Generators/SimpleProxy.Generators.csproj" GlobalPropertiesToRemove="PublishAot;PublishTrimmed;RuntimeIdentifier;SelfContained" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UsePackageReferences)' == 'true'">
+    <PackageReference Include="SimpleProxy" Version="$(SimpleProxyPackageVersion)" />
+    <PackageReference Include="SimpleProxy.Caching" Version="$(SimpleProxyPackageVersion)" />
+    <PackageReference Include="SimpleProxy.Logging" Version="$(SimpleProxyPackageVersion)" />
+    <PackageReference Include="SimpleProxy.Diagnostics" Version="$(SimpleProxyPackageVersion)" />
+  </ItemGroup>
+</Project>

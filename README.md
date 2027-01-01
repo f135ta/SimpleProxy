@@ -1,122 +1,205 @@
-<img src="https://mydrivestore.blob.core.windows.net/logos/ProxyLogo.png" alt="SimpleProxy">
+<p align="center">
+  <img src="assets/simpleproxy-logo-wide.png" alt="SimpleProxy" width="640">
+</p>
 
-## What is SimpleProxy?
+# SimpleProxy (Massive update!)
 
-SimpleProxy solves the problem of Aspect Orientated Programming (AoP) in Net Core. It builds on the current Net Core Dependency Injection functions to extend it, providing Proxy services with a very small learning curve.
+**Fast, simple aspect-oriented programming for .NET**
 
-## What is Aspect Orientated Programming?
+Keep logging, caching, validation and error handling out of your business logic. Write that behaviour once, then apply it to the service methods that need it
 
-Wikipedia describes AOP as the following: 
+## New for 2027
 
-"In computing, _aspect-oriented programming (AOP) is a programming paradigm that aims to increase modularity by allowing the separation of cross-cutting concerns_. It does so by adding additional behavior to existing code (an advice) without modifying the code itself..."
+Rebuilt for **.NET 11**, with proxies generated when your application builds. **Castle.Core, Castle.Core.AsyncInterceptor and Newtonsoft.Json have been removed**
 
-Source: https://en.wikipedia.org/wiki/Aspect-oriented_programming
+- Add logging, caching and validation with attributes
+- Write your own interceptors to run code before or after a call, change results or handle errors
+- Works with synchronous methods, `Task` and `ValueTask`
+- Use your existing Microsoft dependency injection setup
+- Catch invalid built-in settings while you code, with compiler warnings and IDE fixes
+- Publish with Native AOT or trimming
 
-## SimpleProxy vs PostSharp
-PostSharp is a long established and mature solution for doing what SimpleProxy does. It allows you to add additional functionality to your classes without spoiling them with repetitive boilerplater code. The fundamental difference is that PostSharp injects its code AFTER compilation, changing the the binaries that are output with additional code. SimpleProxy will wrap your code at runtime, so debugging is easy, and the changes more transparent to a developer. In short, SimpleProxy makes things more obvious.
+**2027.0.0 is available on [NuGet](https://www.nuget.org/packages/SimpleProxy/2027.0.0)** · [Download the compiled package](https://www.nuget.org/api/v2/package/SimpleProxy/2027.0.0)
 
-## Getting Started
+## How it works
 
-##### Option 1 => Source Code
-- Download the code from GitHub, either by cloning the repository or downloading the files directly.
-- Open the [SimpleProxy.sln] file in Visual Studio
-- Build the solution
-- Start the [SampleApp] project to see it in action
+Interceptors run before and after your service method, with separate hooks for errors and cleanup
 
-##### Option 2 => Binary
-Visit https://www.nuget.org/packages/SimpleProxy/1.0.1 and download the latest binary
-
-##### Option 3 => Nuget
-Install directly into your project using: ```Install-Package SimpleProxy -Version 1.0.1``` in your Nuget Package Manager
-
-#### What do I need to run the code?
-
-- Visual Studio 2017 or later
-- Net Core 2.2 SDK installed => https://dotnet.microsoft.com/download/dotnet-core/2.2 (Official Download)
-
-#### How does it work?
-
-Creating proxies for objects is **not** straightforward. One of the most common frameworks for doing so is (and has been for a long time) Castle Core. (https://github.com/castleproject/Core). Infact, Castle Core is used as a fundamental building block for this project. Documentation can be difficult to find for Castle Core and its not straightforward to work with on its own.
-
-SimpleProxy is designed to simplify the whole process. Interception is done in just a few steps:
-
-- Create a custom attribute that derives from the SimpleProxy base attribute
-
+```mermaid
+flowchart TD
+    Caller["Your application calls a service"] --> Before["Before hooks<br/>Log the call or validate inputs"]
+    Before --> Service["Your service method<br/>Runs your business logic"]
+    Service -- "Success" --> After["After hooks<br/>Log or change the result"]
+    Service -- "Error" --> Exception["OnException hooks<br/>Handle or log the error"]
+    After --> Finally["Finally hooks<br/>Clean up"]
+    Exception --> Finally
+    Finally --> Result["Your application receives the result or error"]
+    classDef intercept fill:#f3f3f3,stroke:#c93030,stroke-width:2px,color:#222
+    classDef normal fill:#f3f3f3,stroke:#777,color:#222
+    class Before,After,Exception,Finally intercept
+    class Caller,Service,Result normal
 ```
-public class MyCustomAttribute : MethodInterceptionAttribute
+
+## Get started
+
+Install the package for the features you want. The core library and code generator are included automatically
+
+```sh
+dotnet add package SimpleProxy.Caching --version 2027.0.0
+```
+
+This service loads a price once, then returns the cached result for matching calls:
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using Microsoft.Extensions.DependencyInjection;
+using SimpleProxy.Caching;
+using SimpleProxy.Core.Contracts;
+using SimpleProxy.Extensions;
+
+var services = new ServiceCollection();
+services.EnableSimpleProxy(options => options.AddInterceptor<CacheAttribute, CacheInterceptor>());
+services.AddScopedWithProxy<IPriceService, PriceService>();
+
+await using (var provider = services.BuildServiceProvider())
 {
-    public MyCustomAttribute()
+    await using (var scope = provider.CreateAsyncScope())
     {
+        var prices = scope.ServiceProvider.GetRequiredService<IPriceService>();
+        Console.WriteLine(await prices.GetAsync("SKU-123"));
+        Console.WriteLine(await prices.GetAsync("SKU-123")); // Cached; the service runs once
+    }
+}
+
+public interface IPriceService
+{
+    [Cache(MillisecondsToExpire = 30000, MaximumEntries = 256)]
+    Task<decimal> GetAsync([NotEmpty] string sku);
+}
+
+public sealed class PriceService : IPriceService
+{
+    public Task<decimal> GetAsync(string sku)
+    {
+        Console.WriteLine($"Loading price for {sku}");
+        return Task.FromResult(19.95m); // Replace with your database or API call
     }
 }
 ```
 
-- Create an interceptor that implements the SimpleProxy IMethodInterceptor
+`[NotEmpty]` rejects an empty product code. `[Cache]` keeps each result for 30 seconds
 
-```
-public class MyCustomInterceptor : IMethodInterceptor
+## Choose your features
+
+| Package | Use it to |
+|---|---|
+| [SimpleProxy](https://www.nuget.org/packages/SimpleProxy/2027.0.0) | Custom interceptors, input validation and service registration |
+| [SimpleProxy.Logging](https://www.nuget.org/packages/SimpleProxy.Logging/2027.0.0) | Log service calls, errors and cancellations |
+| [SimpleProxy.Diagnostics](https://www.nuget.org/packages/SimpleProxy.Diagnostics/2027.0.0) | Measure execution time and connect calls to distributed traces |
+| [SimpleProxy.Caching](https://www.nuget.org/packages/SimpleProxy.Caching/2027.0.0) | Cache results, clear cached values and optionally share concurrent requests |
+| [SimpleProxy.UnitOfWork](https://www.nuget.org/packages/SimpleProxy.UnitOfWork/2027.0.0) | Save EF Core changes after successful calls |
+
+## Write your own interceptor
+
+Create an attribute, write the behaviour and register the pair. This example changes a result from `21` to `42` without changing the service:
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using Microsoft.Extensions.DependencyInjection;
+using SimpleProxy.Attributes;
+using SimpleProxy.Core.Aop;
+using SimpleProxy.Extensions;
+
+var services = new ServiceCollection();
+services.EnableSimpleProxy(options => options.AddInterceptor<DoubleAttribute, DoubleInterceptor>());
+services.AddTransientWithProxy<ICounter, Counter>();
+
+using (var provider = services.BuildServiceProvider())
 {
-    public void BeforeInvoke(InvocationContext invocationContext)
+    Console.WriteLine(provider.GetRequiredService<ICounter>().Read()); // 42
+}
+
+public interface ICounter
+{
+    [Double]
+    int Read();
+}
+
+public sealed class Counter : ICounter
+{
+    public int Read() => 21;
+}
+
+[AttributeUsage(AttributeTargets.Method)]
+public sealed class DoubleAttribute : MethodInterceptionAttribute { }
+
+public sealed class DoubleInterceptor : MethodAspect
+{
+    public override void Validate(MethodSite site)
     {
+        var result = site.Method.ReturnType;
+        if (result != typeof(int) && result != typeof(Task<int>) && result != typeof(ValueTask<int>))
+        {
+            throw new InvalidOperationException("Double requires an integer result");
+        }
     }
 
-    public void AfterInvoke(InvocationContext invocationContext, object methodResult)
+    public override void After<TArguments, TResult>(ref InvocationContext<TArguments, TResult> invocation)
     {
+        var value = ArgumentValue.Cast<TResult, int>(invocation.Result);
+        invocation.Result = ArgumentValue.Cast<int, TResult>(value * 2);
     }
 }
 ```
-    
-- Register a mapping for the Attribute & Interceptors in the ServiceCollection
 
+Use `Before`, `After`, `OnException` and `Finally` for your own behaviour. For methods returning `Task<T>` or `ValueTask<T>`, result hooks work with `T`. Use `AsyncMethodAspect` when your hooks need to await work
+
+[More examples: custom state, tracing and cache controls](Docs/FeatureGuide.md)
+
+## Performance
+
+**86 benchmarks** cover simple calls, larger services, async work, caching and tracing. These results were measured on .NET 11.0.1 / Windows x64 with a Ryzen 9 8945HX:
+
+| Warm workload | Mean | Allocated per operation |
+|---|---:|---:|
+| Intercepted synchronous call | 28.20 ns | 0 B |
+| Completed `Task<int>` call | 35.83 ns | 72 B |
+| Inline `ValueTask<int>` call | 25.13 ns | 0 B |
+| Enabled operation timing | 66.53 ns | 0 B |
+| Warm synchronous cache hit | 81.90 ns | 0 B |
+| Synchronous tracing, no listener | 51.44 ns | 0 B |
+| Synchronous tracing, recorded / no exporter | 319.71 ns | 784 B |
+| Warm target + proxy creation | 119.45 ns | 120 B |
+
+Typed state reduced the tested allocations from **240 B to 0 B** for a scalar and **248 B to 40 B** for a managed tuple
+
+Test services with 4, 12 and 32 methods retained **120 B with one aspect / 208 B with three**, including the proxy, target and aspects, excluding shared metadata
+
+Results vary with your application and hardware. [Full results, tradeoffs and how to run the benchmarks](Docs/Benchmarks/release-2027.md)
+
+## Native AOT and trimming
+
+Publish your app as a native executable with Native AOT, or use trimming to remove unused code. Both work with SimpleProxy and have been tested on **Windows x64 with .NET 11**
+
+Your service classes must be available when the app builds. Custom interceptors and dependencies such as EF Core have their own AOT requirements. [Setup and limitations](Docs/NativeDeployment.md)
+
+## Good to know
+
+Calling `Save()` through SimpleProxy runs its interceptors. If `Save()` calls another method on the same service, that internal call isn't intercepted. Constructors aren't intercepted either
+
+Cached objects are reused between calls; avoid changing them
+
+Upgrading from the original library? Start with the [migration guide](Docs/Modernization.md)
+
+## .NET versions
+
+This release targets **.NET 11**. We plan to update SimpleProxy each year alongside .NET
+
+## Build
+
+```sh
+dotnet build SimpleProxy.sln -c Release
+dotnet test "Unit Tests/SimpleProxy.Tests/SimpleProxy.Tests.csproj" -c Release
 ```
-    // Configure the Service Provider
-    var services = new ServiceCollection();
-
-    // Enable SimpleProxy
-    services.EnableSimpleProxy(p => p.AddInterceptor<MyCustomAttribute, MyCustomInterceptor>());
-``` 
-
-- Add your class to the ServiceCollection using one of the SimpleProxy IServiceCollection overloads
-
-```
-    services.AddTransientWithProxy<ITestClass, TestClass>();
-```    
-
-SimpleProxy uses the default Microsoft.Extensions.DependencyInjection library built into ASP Net Core to register interceptors and then intercept method calls based on the attributes applied to your methods. Methods are intercepted with YOUR own code either before and/or after a method call.
-
-#### How do I register interceptors with the DI Framework?
-
-Interceptors are registered in the Microsoft DI framework using the EnableSimpleProxy extension method on IServiceCollection. The ```AddInterceptor<T,T2>()``` method uses the fluent interface so it can be chained for easier configuration.
-
-```
-    // Configure the Service Provider
-    var services = new ServiceCollection();
-
-    // Enable SimpleProxy
-    services.EnableSimpleProxy(p => p
-            .AddInterceptor<MyCustomAttribute, MyCustomInterceptor>()
-            .AddInterceptor<MyCustomAttribute2, MyCustomInterceptor2>());
-```
-
-#### What is InvocationContext?
-...
-
-#### How do I intercept my method calls?
-...
-
-#### Can I change the method values?
-...
-
-#### How do I get the return value from the method that was invoked?
-...
-
-#### Are there any example interceptors to get started with?
-...
-
-#### How can I extend SimpleProxy?
-...
-
-#### Is SimpleProxy actively developed?
-...
-
-

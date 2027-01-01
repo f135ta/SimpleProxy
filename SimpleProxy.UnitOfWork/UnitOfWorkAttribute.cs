@@ -1,37 +1,40 @@
-﻿namespace SimpleProxy.UnitOfWork
+namespace SimpleProxy.UnitOfWork
 {
     using System;
     using Attributes;
+    using Microsoft.EntityFrameworkCore;
 
     /// <summary>
-    /// The Unit of Work Attribute
+    /// Supplies a registered context and optionally saves after successful target completion
     /// </summary>
     [AttributeUsage(AttributeTargets.Method)]
-    public class UnitOfWorkAttribute : MethodInterceptionAttribute
+    public sealed class UnitOfWorkAttribute : MethodInterceptionAttribute
     {
         /// <summary>
-        /// Gets the DbContext Type
+        /// Initializes a concrete context injection contract
         /// </summary>
-        public Type DbContextType;
-
-        /// <summary>
-        /// Gets or sets a value to override the ChangeTracking setting
-        /// </summary>
-        public bool ChangeTrackingEnabled;
-
-        /// <summary>
-        /// Gets or sets a value which automatically calls DbContext.SaveChanges() at the end of the method
-        /// </summary>
-        public bool SaveChanges;
-
-        /// <summary>
-        /// Initialises a new instance of the <see cref="UnitOfWorkAttribute"/>
-        /// </summary>
-        public UnitOfWorkAttribute(Type dbContextType, bool enableChangeTracking = false, bool saveChanges = false)
+        /// <param name="dbContextType">Registered context type accepted by the operation</param>
+        public UnitOfWorkAttribute(Type dbContextType)
         {
+            ArgumentNullException.ThrowIfNull(dbContextType);
+
+            if (!typeof(DbContext).IsAssignableFrom(dbContextType) || dbContextType.ContainsGenericParameters)
+            {
+                throw new ArgumentException("The declared type must be a closed DbContext type", nameof(dbContextType));
+            }
+
             this.DbContextType = dbContextType;
-            this.ChangeTrackingEnabled = enableChangeTracking;
-            this.SaveChanges = saveChanges;
         }
+
+        /// <summary>
+        /// Gets the registered context type
+        /// </summary>
+        public Type DbContextType { get; }
+
+        /// <summary>
+        /// Gets or sets whether successful completion saves changes using the operation's synchronous or asynchronous shape
+        /// </summary>
+        public bool SaveChanges { get; set; }
+
     }
 }
